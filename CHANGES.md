@@ -44,6 +44,8 @@
 - rewrite the graphics chapter to focus on TikZ / marcin-serwin
 - reviewed graphics chapter @rmrstar
 - formatting multi equationns systems with phantoms / chrisoph hamburger
+- correct the explanation of spacing around operators and relations in
+  multi-line equations / christoph hamburger
 
 ## 6.4 2021.03.09
 
