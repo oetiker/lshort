@@ -35,7 +35,7 @@ jobs:
       - name: Install tools
         run: |
           apk add make
-          # tlmgr update --self
+          tlmgr update --self
           tlmgr install chktex latexindent
 
       - name: Checkout the repository
@@ -66,7 +66,7 @@ jobs:
     steps:
       - name: Install tools
         run: |
-          # tlmgr update --self
+          tlmgr update --self
           # tlmgr update --all
           tlmgr install hyphen-french hyph-utf8 hyphen-german
           luaotfload-tool --update
