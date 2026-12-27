@@ -933,14 +933,14 @@ correctly align equation systems.
     &= j + k + l
 \end{align}
 \end{example}
-\LaTeX{} encloses relation symbols in thick spaces \csi{;} and binary symbols in
+\LaTeX{} encloses binary relations in thick spaces \csi{;} and binary operators in
 medium spaces \csi{:}. The symbols \(=\) and \(+\) in our example are each of
 this type. The \csi{phantom} command strips \(=\) of its relation status, leaving
 it short of two thick spaces. On the other hand, \LaTeX{} interprets \(+\)
-following \csi{phantom} as a binary symbol, creating a spurious medium space.
+following \csi{phantom} as a binary operator, creating a spurious medium space.
 So we need an extra normal space: \verb*|\ |\verb| = \; + \; - \:|.
 
-If this aproach seems a bit complicated to you, have a look at \autoref{sec:IEEEeqnarray_intro}.
+If this approach seems a bit complicated to you, have a look at \autoref{sec:IEEEeqnarray_intro}.
 
 \subsection{Equations as Building Blocks}
 
@@ -1079,12 +1079,12 @@ Note that \cs{label} commands should eventually follow after these.
 
 Here is an alternative
 approach to the \csi{phantom} example above.
-Notice the extra \csi{negmedspace} required to properly separate the
+Notice the empty group \verb|{}| required to properly separate the
 plus sign from the variable name. The \csi{negmedspace{}} command
 adds a medium negative space, which cancels the space that \LaTeX{}
 inserts between variable and operator in a formula like \(a+b\), while
 playing the role of a variable when \LaTeX{} decides whether the next
-symbol is a relation symbol or a unary operator.
+symbol is a binary or a unary operator.
 \begin{example}
 \begin{IEEEeqnarray*}{rCl}
 a & = & b + c + d \\
