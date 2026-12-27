@@ -1,5 +1,11 @@
 ## UNRELEASED
 
+- correct the explanation of the spacing around `+` in the aligned equation
+  examples: the `IEEEeqnarray` example needs an empty group `{}`, not an extra
+  `\negmedspace` / Christoph Hamburger
+- use the fonts `Source Sans 3` and `Source Serif 4` in the examples. Building
+  the booklet with TeX Live 2026 stopped with `The font "Source Sans Pro" cannot
+  be found` @oetiker
 - fix accent table mixup @Samuel-Martineau
 - improve wording regarding latex symbols and where to look them up
   since we removed the integrated list of symbols. @oetiker
