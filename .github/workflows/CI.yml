@@ -22,12 +22,12 @@ jobs:
         uses: fkirc/skip-duplicate-actions@v5
         with:
           cancel_others: 'true'
-          paths: '["src/**", "Makefile", "fixdate.pl"]'
+          paths: '["src/**", "Makefile", ".chktexrc", ".localSettings.yaml", ".github/workflows/**"]'
 
   check:
     name: Check LaTeX
     needs: skip_check
-    if: ${{ needs.skip_check.outputs.should_skip != true }}
+    if: ${{ needs.skip_check.outputs.should_skip != 'true' }}
     runs-on: ubuntu-latest
     container: ghcr.io/xu-cheng/texlive-small:latest
 
@@ -59,7 +59,7 @@ jobs:
   build_latex:
     name: Build LaTeX
     needs: skip_check
-    if: ${{ needs.skip_check.outputs.should_skip != true }}
+    if: ${{ needs.skip_check.outputs.should_skip != 'true' }}
     runs-on: ubuntu-latest
     container: ghcr.io/xu-cheng/texlive-full:latest
 
