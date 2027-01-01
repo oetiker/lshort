@@ -38,7 +38,7 @@ mathematical formulae. Knuth started writing the \TeX{} typesetting engine in
 were beginning to infiltrate the publishing industry at that time.
 His goal was to reverse the trend of deteriorating typographical
 quality that he saw affecting his own books and articles. The first stable
-version of \TeX{} was released in 1982. Version 3.0 was released in 1989 to
+version of \TeX{} was released in 1982. Version 3.0 was released in 1990 to
 better support 8-bit characters and multiple languages. Knuth considered the
 \TeX-design to be complete with the release of Version 3. \TeX{} is renowned
 for being extremely stable, for running on many kinds of computers,
@@ -67,8 +67,8 @@ While the original \TeX{} engine is still fully functional, and can be used to
 typeset documents, some of the technical solutions it uses are now dated. Over
 the years, the \TeX{} engine has been extended, introducing many new features.
 Due to the way \TeX{} is licensed, anyone is free to produce enhanced versions
-of \TeX{}, but they must not call the program \TeX{} anymore. The first widely
-popular enhanced version of \TeX{} was \hologo{eTeX}~\cite{etex}.
+of \TeX{}, but they must not call the program \TeX{} anymore. The first major
+enhanced version of \TeX{} was \hologo{eTeX}~\cite{etex}.
 
 The original program produced \eei{.dvi} files which were meant only to be sent
 to a printer. With the proliferation of high resolution displays, it became more
@@ -76,16 +76,18 @@ common to read documents directly on-screen without printing them. This
 prompted creation of another extension, called \hologo{pdfTeX}, which could
 produce standard PDF files. Yet another problem was the original font format,
 which was not compatible with modern font formats. This was in turn solved in
-\hologo{XeTeX}.
+\hologo{XeTeX} and \hologo{LuaTeX}, which can use the OpenType and TrueType fonts
+installed on your computer.
 
-Today, four \TeX{} engines are actively maintained: the original \TeX{},
-\hologo{pdfTeX}, \hologo{XeTeX} and \hologo{LuaTeX}. This book recommends using
-either \hologo{XeTeX} or \hologo{LuaTeX}. The examples presented should produce
-the same results on both engines (except where otherwise noted). The basic
-examples will work with \hologo{pdfTeX}\footnote{The original \TeX{} will not
+The engines you are most likely to meet are \hologo{pdfTeX}, \hologo{XeTeX}, and
+\hologo{LuaTeX}. This book recommends using \hologo{LuaTeX}. The \LaTeX{}
+developers recommend it for new documents too, and since 2024 they advise the
+users of \hologo{XeTeX} to switch~\cite{ltnews40}. The examples presented should
+produce the same results with \hologo{XeTeX} (except where otherwise noted). The
+basic examples will work with \hologo{pdfTeX}\footnote{The original \TeX{} will not
   work at all, because \LaTeX{} requires an \hologo{eTeX}-enabled engine since
-  2017~\cite{etex-kernel}.} too, but we suggest to switch to \hologo{XeTeX} or
-\hologo{LuaTeX} from the start, to avoid complications down the road as you
+  2017~\cite{etex-kernel}.} too, but we suggest to use \hologo{LuaTeX} from
+the start, to avoid complications down the road as you
 explore more advanced concepts.
 
 \subsection{\LaTeX{}}
@@ -95,16 +97,17 @@ explore more advanced concepts.
   they are needed.} for the \TeX{} engine. \LaTeX{} was originally developed by
 Leslie Lamport\index{Lamport, Leslie} for his own use. After some
 consideration, he decided to make them more general so that others could use
-them for their own projects. Thus, in 1985, the first version of \LaTeX{} ---
-named \LaTeX{} 2.09 --- was released~\cite{manual}.
+them for their own projects. Thus, in the middle of the 1980s, the first widely
+used version of \LaTeX{} --- named \LaTeX{} 2.09 --- was
+released~\cite{manual}.
 
 The original \LaTeX{} became quite popular and promoted the creation of many
 extension packages. Unfortunately, some of the more popular extensions were not
-compatible with each other. \LaTeXe{} managed to unify many of the extensions,
+compatible with each other. \LaTeXe{}, released in 1994, managed to unify many of the extensions,
 and also provided an extension packaging system, dealing with third party
 extensions in a standardised way.
 
-The same year \LaTeXe{} was released, the \LaTeX3 project was started. Its aim
+The \LaTeX3 project is even older than \LaTeXe{}: it was started in 1989. Its aim
 was to create improved standards for writing \LaTeX{} documents, fixing some of
 the mistakes that were made when defining the initial \LaTeX{} macros. While at
 the beginning, it was planned to release \LaTeX3 as a standalone system that was
@@ -112,7 +115,8 @@ not backward compatible with \LaTeXe{}, in the end, the consensus was that
 abandoning the huge collection of third party packages written for \LaTeXe{},
 would be a mistake. Thus, the development team decided that
 \LaTeX3 would be slowly backported into \LaTeXe{} format, while avoiding
-breaking changes as much as reasonably possible~\cite{quovadis}.
+breaking changes as much as reasonably possible~\cite{quovadis}. Since 2020, its
+programming layer has been a part of every \LaTeXe{} installation.
 
 \LaTeX{} is pronounced \enquote{Lay-tech} or \enquote{Lah-tech.} If you refer
 to \LaTeX{} in an ASCII environment, you type \texttt{LaTeX}. \LaTeXe{} is
@@ -199,7 +203,7 @@ of \LaTeX{} over normal word processors are the following:
         contents, and bibliographies, can be generated easily.
   \item Free add-on packages exist for many typographical tasks not directly
         supported by basic \LaTeX. For example, packages are available to
-        include \PSi{} graphics or to typeset bibliographies conforming to
+        include graphics or to typeset bibliographies conforming to
         exact standards. Many of these add-on packages are described in
         \companion.
   \item \LaTeX{} encourages authors to write well-structured texts,
@@ -233,11 +237,22 @@ can tell you hundreds \smiley.
 \section{\LaTeX{} Input Files}
 
 The input for \LaTeX{} is a plain text file. On \Unix{} systems text files are
-pretty common. On Windows, one could use Notepad to create a text file. It
+pretty common. On Windows, one could use Notepad to create a text file. The file
 contains the text of the document, as well as the commands that tell \LaTeX{}
 how to typeset the text. For beginners, it is recommended to use a \LaTeX{}
 IDE.\footnote{Some examples of these are listed in
   \autoref{installinglatex}.}
+
+Input files must be encoded in \wi{UTF-8}\index{input encoding}. Current editors
+use this encoding by default. Files from the last century may use an older one,
+for example Latin-1, and then their accented letters cause errors or vanish from
+the output. Convert such a file with your editor or with a program like
+\texttt{iconv}:
+\begin{lscommand}
+  \verb+iconv -f ISO-8859-1 -t UTF-8 old.tex > new.tex+
+\end{lscommand}
+Always write the result to a new file. If you use the same name twice, the
+content of your file is lost.
 
 \subsection{Spaces}\label{sec:spaces}
 
@@ -348,7 +363,8 @@ will be interpreted as command \enquote*{foo} with first argument
 \enquote*{qux}. Always using groups when passing parameters makes the
 source code easier to read.
 
-Commands that do not take any parameters still ignore any spaces after them.
+Commands whose names consist of letters ignore the spaces after them even if they
+do not take any parameters.
 The easiest way to stop this behaviour, is to follow them by an empty group.
 
 \begin{chktexignore}
@@ -492,11 +508,7 @@ not the case, you may want to look at \autoref{installinglatex} on
         extension \eei{.tex}.
 
   \item Open a shell or cmd window, \texttt{cd} to the directory where your
-        input file is located and run \LaTeX{} on your input file using either
-        \begin{lscommand}
-          \verb+xelatex foo.tex+
-        \end{lscommand}
-        or
+        input file is located and run \LaTeX{} on your input file using
         \begin{lscommand}
           \verb+lualatex foo.tex+
         \end{lscommand}
@@ -505,7 +517,7 @@ not the case, you may want to look at \autoref{installinglatex} on
 If successful, you will end up with a \eei{.pdf} file. It may be necessary to
 run \LaTeX{} several times to get the table of contents and all internal
 references right. When your input file has a bug, \LaTeX{} will tell you about
-it and stop processing your input file. Type \texttt{ctrl-D} to get back to the
+it and wait for your answer. Type \texttt{x} and press Enter to get back to the
 command line.
 
 \section{Logical Structure of Your Document}\label{sec:logical_structure}
@@ -611,10 +623,10 @@ Are you gonna eat \emph{that}?
 
 If you have played with the \csi{emph} command a bit, you may have noticed that
 trying to write several paragraphs inside it results in an error. This is the
-case for most \LaTeX{} commands. The reason is that putting a lot of
-text inside their parameters could result in poor performance and excessive
-memory consumption. In order to overcome that, \LaTeX{} uses a concept of
-\emph{environments}.
+case for many \LaTeX{} commands that are made for short pieces of text. The
+restriction helps you to find a forgotten closing brace: \LaTeX{} complains at the
+end of the paragraph and not at the end of the document. For longer pieces of
+text, \LaTeX{} has the concept of \emph{environments}.
 
 Environments are started using the \csi{begin} command and ended using the
 \csi{end} command. You have already seen one environment --- the
@@ -674,13 +686,13 @@ produced output. Along with each package's description we will also point
 to its entry in our bibliography. In the bibliography entry, you will find
 information about the package version that was used when writing this booklet.
 You can check the versions of all packages used in a document by looking
-at the \eei{.log} file that is produced when compiling it. If the
-package versions aren't very different (usually the first number is the most
-important) then you should be fine.
+at the \eei{.log} file that is produced when compiling it. It lists the version
+and the release date of each package. If the dates are not many years apart, then
+you should be fine.
 
 Modern \LaTeX{} distributions come with many packages
-preinstalled. If you are working on a \Unix{} system, try using the command
-\texttt{texdoc} for accessing package documentation. Alternatively you can
+preinstalled. Try using the command \texttt{texdoc} for accessing package
+documentation, for example \texttt{texdoc booktabs}. Alternatively you can
 search for the package on \url{https://www.ctan.org/}, and its documentation
 should be present under the \enquote*{Documentation} field.
 
@@ -794,7 +806,7 @@ transistor model. \ldots
 
 The next smaller text unit is the sentence.  In English texts, there is
 a larger space after a period that ends a sentence than after one
-that ends an abbreviation.  \LaTeX{} tries to figure out which one
+that ends an abbreviation, at least in the tradition that \LaTeX{} follows.  \LaTeX{} tries to figure out which one
 you wanted to have.  If \LaTeX{} gets it wrong, you must tell it what
 you want.  This is explained later in the next chapter.
 
@@ -823,7 +835,7 @@ think is important, please drop me a line.
 \begin{description}
 
   \item[\eei{.tex}] \LaTeX{} or \TeX{} input file. Can be compiled with
-        \texttt{latex}.
+        \texttt{lualatex}.
   \item[\eei{.sty}] \LaTeX{} Macro package. Load this
         into your \LaTeX{} document using the \csi{usepackage} command.
   \item[\eei{.dtx}] Documented \TeX{}. This is the main distribution
@@ -836,6 +848,8 @@ think is important, please drop me a line.
         \eei{.ins} file to unpack the \eei{.dtx} file.
   \item[\eei{.cls}] Class files define what your document looks
         like. They are selected with the \csi{documentclass} command.
+  \item[\eei{.bib}] A database with the publications you cite. See
+        \autoref{chap:bibliography}.
   \item[\eei{.fd}] Font description file, telling  \LaTeX{} about new fonts.
 \end{description}
 
@@ -851,6 +865,10 @@ file:
   \item[\eei{.aux}] Another file that transports information from one
         compiler run to the next. Among other things, the \eei{.aux} file is used
         to store information associated with cross-references.
+  \item[\eei{.bcf}] If you use \pai{biblatex}, \LaTeX{} stores here what
+        \hologo{biber} needs to know to produce your bibliography.
+  \item[\eei{.bbl}] The bibliography produced by \hologo{biber}, ready for
+        inclusion on the next compile cycle.
   \item[\eei{.idx}] If your document contains an index, \LaTeX{} stores all
         the words that go into the index in this file. Process this file with
         \texttt{makeindex}. Refer to \autoref{sec:indexing} on
