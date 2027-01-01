@@ -823,19 +823,19 @@ think is important, please drop me a line.
 \begin{description}
 
   \item[\eei{.tex}] \LaTeX{} or \TeX{} input file. Can be compiled with
-       \texttt{latex}.
+        \texttt{latex}.
   \item[\eei{.sty}] \LaTeX{} Macro package. Load this
-    into your \LaTeX{} document using the \csi{usepackage} command.
+        into your \LaTeX{} document using the \csi{usepackage} command.
   \item[\eei{.dtx}] Documented \TeX{}. This is the main distribution
-    format for \LaTeX{} style files. If you process a \eei{.dtx} file you get
-    documented macro code of the \LaTeX{} package contained in the \eei{.dtx}
-    file.
+        format for \LaTeX{} style files. If you process a \eei{.dtx} file you get
+        documented macro code of the \LaTeX{} package contained in the \eei{.dtx}
+        file.
   \item[\eei{.ins}] The installer for the files contained in the
-    matching \eei{.dtx} file. If you download a \LaTeX{} package from the net,
-    you will normally get a \eei{.dtx} and a \eei{.ins} file. Run \LaTeX{} on the
-    \eei{.ins} file to unpack the \eei{.dtx} file.
+        matching \eei{.dtx} file. If you download a \LaTeX{} package from the net,
+        you will normally get a \eei{.dtx} and a \eei{.ins} file. Run \LaTeX{} on the
+        \eei{.ins} file to unpack the \eei{.dtx} file.
   \item[\eei{.cls}] Class files define what your document looks
-    like. They are selected with the \csi{documentclass} command.
+        like. They are selected with the \csi{documentclass} command.
   \item[\eei{.fd}] Font description file, telling  \LaTeX{} about new fonts.
 \end{description}
 
@@ -843,19 +843,19 @@ The following files are generated when you run \LaTeX{} on your input
 file:
 \begin{description}
   \item[\eei{.log}] Gives a detailed account of what happened during the
-    last compiler run.
+        last compiler run.
   \item[\eei{.toc}] Stores all your section headers. It gets read in for the
-    next compiler run and is used to produce the table of contents.
+        next compiler run and is used to produce the table of contents.
   \item[\eei{.lof}] This is like \eei{.toc}, but for the list of figures.
   \item[\eei{.lot}] Same again, for the list of tables.
   \item[\eei{.aux}] Another file that transports information from one
-    compiler run to the next. Among other things, the \eei{.aux} file is used
-    to store information associated with cross-references.
+        compiler run to the next. Among other things, the \eei{.aux} file is used
+        to store information associated with cross-references.
   \item[\eei{.idx}] If your document contains an index, \LaTeX{} stores all
-    the words that go into the index in this file. Process this file with
-    \texttt{makeindex}. Refer to \autoref{sec:indexing} on
-    \autopageref{sec:indexing} for more information on indexing.
+        the words that go into the index in this file. Process this file with
+        \texttt{makeindex}. Refer to \autoref{sec:indexing} on
+        \autopageref{sec:indexing} for more information on indexing.
   \item[\eei{.ind}] The processed \eei{.idx} file, ready for inclusion into your
-    document on the next compile cycle.
+        document on the next compile cycle.
   \item[\eei{.ilg}] Log file, telling what \texttt{makeindex} did.
 \end{description}
