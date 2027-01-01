@@ -1,5 +1,12 @@
 ## UNRELEASED
 
+- the chapter `LaTeX Basics` has been edited from start to end: clearer
+  sentences, one voice, and corrected facts about the history of TeX and LaTeX
+  @oetiker
+- recommend LuaLaTeX alone in the chapter `LaTeX Basics`, as the LaTeX
+  developers do. The examples still work with XeLaTeX @oetiker
+- say that input files must be UTF-8, and show how to convert older files (#56)
+  / Daniel Flipo
 - show `filename` instead of `code` as the last argument of `\inputminted` in
   the section on code listings (#108) / iampi31415
 - say that only the special characters need escaping in code snippets, and

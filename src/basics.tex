@@ -30,8 +30,8 @@
 \subsection{\TeX}
 
 \TeX{} is a computer program created by Donald E. Knuth\index{Knuth, Donald
-  E.}~\cite{texbook}. It typesets text and mathematical formulae. Knuth started
-to write it in 1977, when digital printing equipment was beginning to infiltrate
+E.}~\cite{texbook}. It typesets text and mathematical formulae. Knuth started to
+write it in 1977, when digital printing equipment was beginning to infiltrate
 the publishing industry. He wanted to explore the potential of the new devices.
 Above all, he wanted to stop the decline in typographical quality that he saw in
 his own books and articles. The \TeX{} we know today goes back to the version of
@@ -39,8 +39,8 @@ his own books and articles. The \TeX{} we know today goes back to the version of
 for multiple languages. Since then, Knuth has considered the design of \TeX{} to
 be complete. \TeX{} is renowned for being extremely stable, for running on many
 kinds of computers, and for being virtually bug free. Its version number
-converges to \(\pi\) and is now at \(3.141592653\). Each update adds a digit, and
-nobody is in a hurry.
+converges to \(\pi\) and is now at \(3.141592653\). Each update adds a digit,
+and nobody is in a hurry.
 
 \TeX{} is pronounced \enquote{Tech}, with a \enquote{ch} as in the German word
 \enquote{Ach}\footnote{In German there are actually two pronunciations for
@@ -60,34 +60,35 @@ becomes \texttt{TeX}.
 
 \subsection{Other \TeX{} Engines}
 
-The original \TeX{} still works, and you can still typeset documents with it. But
-some of its technical solutions show their age, and over the years others have
-extended the program. The license of \TeX{} allows everybody to produce an
+The original \TeX{} still works, and you can still typeset documents with it.
+But some of its technical solutions show their age, and over the years others
+have extended the program. The license of \TeX{} allows everybody to produce an
 enhanced version, as long as they do not call it \TeX{}. \TeX{} and its
-descendants are called \emph{engines}. The first major new one was \hologo{eTeX}~\cite{etex}.
+descendants are called \emph{engines}. The first major new one was
+\hologo{eTeX}~\cite{etex}.
 
 The original program produces \eei{.dvi} files, which were only meant to be sent
 to a printer. When screens got better, people began to read documents without
 printing them. This led to \hologo{pdfTeX}, which writes PDF files directly. Yet
-another problem was the font format of \TeX{}, which few other programs understand.
-\hologo{XeTeX} and \hologo{LuaTeX} solved it: they work with the OpenType and
-TrueType fonts that are installed on your computer.
+another problem was the font format of \TeX{}, which few other programs
+understand. \hologo{XeTeX} and \hologo{LuaTeX} solved it: they work with the
+OpenType and TrueType fonts that are installed on your computer.
 
 The engines you are most likely to meet are \hologo{pdfTeX}, \hologo{XeTeX}, and
 \hologo{LuaTeX}. We recommend \hologo{LuaTeX}. So do the developers of \LaTeX{},
 who since 2024 also advise the users of \hologo{XeTeX} to
-switch~\cite{ltnews40}. Unless we tell you otherwise, our examples should produce
-the same results with \hologo{XeTeX}. The basic ones also work with
-\hologo{pdfTeX}.\footnote{The original \TeX{} does not work at all, because \LaTeX{}
-  has required an \hologo{eTeX}-enabled engine since 2017~\cite{etex-kernel}.} But
-if you start with \hologo{LuaTeX} right away, you avoid complications later, when
-you explore more advanced concepts.
+switch~\cite{ltnews40}. Unless we tell you otherwise, our examples should
+produce the same results with \hologo{XeTeX}. The basic ones also work with
+\hologo{pdfTeX}.\footnote{The original \TeX{} does not work at all, because
+\LaTeX{} has required an \hologo{eTeX}-enabled engine since
+2017~\cite{etex-kernel}.} But if you start with \hologo{LuaTeX} right away, you
+avoid complications later, when you explore more advanced concepts.
 
 \subsection{\LaTeX{}}
 
 \LaTeX{} is a set of macros\footnote{A macro is a short name for a long list of
-  instructions. It saves you from typing the instructions each time you need
-  them.} for the \TeX{} engine. Leslie Lamport\index{Lamport, Leslie} first wrote
+instructions. It saves you from typing the instructions each time you need
+them.} for the \TeX{} engine. Leslie Lamport\index{Lamport, Leslie} first wrote
 it for his own use. Then he decided to make the macros more general, so that
 others could use them for their own projects. In the middle of the 1980s, the
 first widely used version was released: \LaTeX{} 2.09~\cite{manual}.
@@ -97,15 +98,15 @@ some of the most popular ones did not get along with each other. \LaTeXe{},
 released in 1994, unified many of the extensions. It also introduced packages, a
 standard way to add extensions by third parties.
 
-The \LaTeX3 project is even older than \LaTeXe{}: it started in 1989. Its aim was
-to create a better standard for writing \LaTeX{} documents, and to fix some of
-the mistakes made in the original macros. At first, \LaTeX3 was planned as a
+The \LaTeX3 project is even older than \LaTeXe{}: it started in 1989. Its aim
+was to create a better standard for writing \LaTeX{} documents, and to fix some
+of the mistakes made in the original macros. At first, \LaTeX3 was planned as a
 separate system that was not compatible with \LaTeXe{}. In the end, the
 developers agreed that it would be a mistake to abandon the huge collection of
 packages written for \LaTeXe{}. They decided to move the ideas of \LaTeX3 into
-\LaTeXe{} step by step, and to break as little as
-possible~\cite{quovadis}. Since 2020, the programming layer of \LaTeX3 has been a
-part of \LaTeXe{}. So you are already using \LaTeX3, even if nobody told you.
+\LaTeXe{} step by step, and to break as little as possible~\cite{quovadis}.
+Since 2020, the programming layer of \LaTeX3 has been a part of \LaTeXe{}. So
+you are already using \LaTeX3, even if nobody told you.
 
 \LaTeX{} is pronounced \enquote{Lay-tech} or \enquote{Lah-tech}. In plain
 text, you type \texttt{LaTeX}. \LaTeXe{} is
@@ -116,21 +117,21 @@ pronounced \enquote{Lay-tech three} and typed \texttt{LaTeX3}.
 
 \subsection{Author, Book Designer, and Typesetter}
 
-In traditional publishing, authors give their manuscript to a publishing company.
-There, a book designer decides on the layout of the document: the column width,
-the fonts, the space before and after headings, and so on. The designer writes
-these instructions into the manuscript and gives it to a typesetter, who typesets
-the book accordingly.
+In traditional publishing, authors give their manuscript to a publishing
+company. There, a book designer decides on the layout of the document: the
+column width, the fonts, the space before and after headings, and so on. The
+designer writes these instructions into the manuscript and gives it to a
+typesetter, who typesets the book accordingly.
 
 Human book designers try to find out what the author had in mind while writing.
 They decide on the look of chapter headings, citations, examples, and formulae.
 For this, they use their professional knowledge and the contents of the
 manuscript.
 
-With \LaTeX{}, the program takes the role of the book designer and uses \TeX{} as
-its typesetter. But \LaTeX{} is \enquote{only} a program and cannot guess what
-you had in mind. You have to tell it about the logical structure of your work.
-You write this information into the text as \enquote{\LaTeX{} commands}.
+With \LaTeX{}, the program takes the role of the book designer and uses \TeX{}
+as its typesetter. But \LaTeX{} is \enquote{only} a program and cannot guess
+what you had in mind. You have to tell it about the logical structure of your
+work. You write this information into the text as \enquote{\LaTeX{} commands}.
 
 This is quite different from the \wi{WYSIWYG}\footnote{What You See Is
   What You Get.} approach of word processors such as \emph{MS Word} or
@@ -138,20 +139,20 @@ This is quite different from the \wi{WYSIWYG}\footnote{What You See Is
 shows you how the printed page will look.
 
 \LaTeX{} normally does not show you the final output while you type. You process
-your file with \LaTeX{}, look at the result on the screen, and correct what you do
-not like before you waste any paper.
+your file with \LaTeX{}, look at the result on the screen, and correct what you
+do not like before you waste any paper.
 
 \subsection{Layout Design}\label{sec:layout_design}
 
 Typographical design is a craft. Authors without training often make serious
 formatting errors because they think that book design is mostly a question of
-aesthetics: \enquote{If a document looks good artistically, it is well designed.}
-But a document is there to be read and not to be hung up in a picture gallery.
-It matters much more that it is easy to read and to understand than that it looks
-beautiful. For example:
+aesthetics: \enquote{If a document looks good artistically, it is well
+designed.} But a document is there to be read and not to be hung up in a picture
+gallery. It matters much more that it is easy to read and to understand than
+that it looks beautiful. For example:
 \begin{itemize}
-  \item The font size and the numbering of headings have to make the structure of
-        chapters and sections clear to the reader.
+  \item The font size and the numbering of headings have to make the structure
+        of chapters and sections clear to the reader.
   \item Lines have to be short enough not to strain the eyes of the reader, yet
         long enough to fill the page beautifully.
 \end{itemize}
@@ -177,8 +178,9 @@ escape \ldots
   \item Professionally crafted layouts are available. They make your
         document look as if it came from a publisher.
   \item \LaTeX{} typesets mathematical formulae out of the box.
-  \item You only need to learn a few commands that describe the logical structure
-        of a document. You almost never need to tinker with the actual layout.
+  \item You only need to learn a few commands that describe the logical
+        structure of a document. You almost never need to tinker with the actual
+        layout.
   \item \LaTeX{} generates even complex structures for you, such as footnotes,
         references, tables of contents, and bibliographies.
   \item Free add-on packages exist for many typographical tasks not directly
@@ -198,9 +200,9 @@ escape \ldots
 
 \medskip
 
-\noindent\LaTeX{} also has some disadvantages. We find it a bit difficult to come
-up with sensible ones, though we are sure other people can tell you hundreds
-\smiley.
+\noindent\LaTeX{} also has some disadvantages. We find it a bit difficult to
+come up with sensible ones, though we are sure other people can tell you
+hundreds \smiley.
 
 \begin{itemize}
   \item \LaTeX{} does not work well for people who have sold their
@@ -235,7 +237,8 @@ content of your file is lost.
 \LaTeX{} treats all \enquote{whitespace} characters, such as blanks and tabs, as
 \enquote{\wi{space}}. Several consecutive \wi{whitespace} characters count as
 \emph{one} space. \LaTeX{} ignores whitespace at the start of a line, and it
-treats a single line break like a space\index{whitespace!at the start of a line}.
+treats a single line break like a space\index{whitespace!at the start of a
+line}.
 
 An empty line between two lines of text ends the paragraph. Several empty lines
 count as \emph{one} empty line. Here is an example. As in the rest of this book,
@@ -280,18 +283,19 @@ appear in the output. Instead, they make \LaTeX{} do things you did not intend.
 \verb.#  $  %  ^  &  _  {  }  ~  \ .
 \end{code}
 
-You can still use these characters in your documents. Put a backslash in front of
-them:
+You can still use these characters in your documents. Put a backslash in front
+of them:
 
 \begin{example}
 \# \$ \% \^{} \& \_ \{ \} \~{}
 \textbackslash{}
 \end{example}
 
-Special commands give you many more symbols, for example in mathematical formulae
-or as accents. Only the backslash itself is different: you can \emph{not} type it
-by adding another backslash in front of it (\csi{\bs}), because this sequence
-breaks the line. Use the \csi{textbackslash} command instead.
+Special commands give you many more symbols, for example in mathematical
+formulae or as accents. Only the backslash itself is different: you can
+\emph{not} type it by adding another backslash in front of it (\csi{\bs}),
+because this sequence breaks the line. Use the \csi{textbackslash} command
+instead.
 
 \subsection{\LaTeX{} Commands}
 
@@ -310,21 +314,21 @@ breaks the line. Use the \csi{textbackslash} command instead.
           \mintinline{latex}|\\|, \mintinline{latex}|\{|, \mintinline{latex}|\"|.
         \end{chktexignore}
 \end{itemize}
-Many commands also have a \enquote{starred variant}, with a star after the command
-name.
+Many commands also have a \enquote{starred variant}, with a star after the
+command name.
 
 \subsection{Groups}
 
-Many commands need parameters. A command takes them from the text that follows its
-name. If the name consists of letters, the command ignores the spaces after it.
-Let us say that the command \enquote*{foo} needs two parameters. Then \LaTeX{}
-reads
+Many commands need parameters. A command takes them from the text that follows
+its name. If the name consists of letters, the command ignores the spaces after
+it. Let us say that the command \enquote*{foo} needs two parameters. Then
+\LaTeX{} reads
 \begin{code}
   \mintinline{latex}+\foo bar+
 \end{code}
-as the command \enquote*{foo} with the first parameter \enquote*{b} and the second
-parameter \enquote*{a}, followed by the letter \enquote*{r}. To pass more than one
-letter as a parameter, you need a group.
+as the command \enquote*{foo} with the first parameter \enquote*{b} and the
+second parameter \enquote*{a}, followed by the letter \enquote*{r}. To pass more
+than one letter as a parameter, you need a group.
 
 Groups are delimited by \ai{\{} and \ai{\}}. They tell \LaTeX{} to treat
 everything between them as a single unit. \LaTeX{} reads
@@ -336,8 +340,8 @@ second parameter \enquote*{baz}, followed by the text \enquote*{qux}. Always use
 groups for parameters, even where you do not need them. This makes your source
 code easier to read.
 
-Commands whose names consist of letters ignore the spaces after them even if they
-do not take any parameters. To keep the space, put an empty group after the
+Commands whose names consist of letters ignore the spaces after them even if
+they do not take any parameters. To keep the space, put an empty group after the
 command.
 
 \begin{chktexignore}
@@ -361,14 +365,14 @@ command with one optional and one required parameter like this:
 \end{code}
 
 \section{Input File Structure}\label{sec:structure}
-\LaTeX{} expects every input file to follow a certain \wi{structure}. The file has
-to start with the command
+\LaTeX{} expects every input file to follow a certain \wi{structure}. The file
+has to start with the command
 \begin{code}
   \csi{documentclass}[class: m]
 \end{code}
 The \carg{class} parameter says what sort of document you want to write.
-\autoref{documentclasses} lists the available classes. If you cannot decide, take
-\cli{article}.
+\autoref{documentclasses} lists the available classes. If you cannot decide,
+take \cli{article}.
 
 \begin{table}
   \caption{Document Classes.}\label{documentclasses}
@@ -403,8 +407,8 @@ command
   \ltx|\begin{document}|
 \end{code}
 
-In the body, you write your text, mixed with some useful \LaTeX{} commands. At the
-end of the document, put the
+In the body, you write your text, mixed with some useful \LaTeX{} commands. At
+the end of the document, put the
 \begin{code}
   \ltx|\end{document}|
 \end{code}
@@ -462,33 +466,33 @@ You must be dying to try out the neat little \LaTeX{} input file on
 fancy buttons to press. It is a program that crunches away at your input file.
 Many \LaTeX{} editors have a button that starts it for you. If yours does not,
 there is some typing involved, and this section shows you how to coax \LaTeX{}
-into compiling your file from the command line. We assume that a working \LaTeX{}
-installation already sits on your computer. If this is not the case, look at
-\autoref{installinglatex} on \autopageref{installinglatex} first.
+into compiling your file from the command line. We assume that a working
+\LaTeX{} installation already sits on your computer. If this is not the case,
+look at \autoref{installinglatex} on \autopageref{installinglatex} first.
 
 \begin{enumerate}
   \item Create your \LaTeX{} input file, and save it as plain text. Word
         processors add formatting to the file, so use a text editor. Choose a
         filename with the extension \eei{.tex}, for example \texttt{foo.tex}.
 
-  \item Open a terminal, use \texttt{cd} to go to the directory of your input file,
-        and run \LaTeX{} on it:
+  \item Open a terminal, use \texttt{cd} to go to the directory of your input
+        file, and run \LaTeX{} on it:
         \begin{lscommand}
           \verb+lualatex foo.tex+
         \end{lscommand}
 \end{enumerate}
 
-If all goes well, you get a \eei{.pdf} file. You may have to run \LaTeX{} several
-times until the table of contents and all internal references are right. If your
-input file has a bug, \LaTeX{} tells you about it and waits for your answer. Type
-\texttt{x} and press Enter to get back to the command line.
+If all goes well, you get a \eei{.pdf} file. You may have to run \LaTeX{}
+several times until the table of contents and all internal references are right.
+If your input file has a bug, \LaTeX{} tells you about it and waits for your
+answer. Type \texttt{x} and press Enter to get back to the command line.
 
 \section{Logical Structure of Your Document}\label{sec:logical_structure}
 
-In \autoref{sec:layout_design}, we said that in \LaTeX{} you describe the logical
-structure of your document. This section shows what we mean. First we present a
-problem, and then we solve it with logical markup. If you know the idea already,
-for example from HTML and CSS, you can safely skip this section.
+In \autoref{sec:layout_design}, we said that in \LaTeX{} you describe the
+logical structure of your document. This section shows what we mean. First we
+present a problem, and then we solve it with logical markup. If you know the
+idea already, for example from HTML and CSS, you can safely skip this section.
 
 \subsection{A Neverending Story of Problems with WYSIWYG Editors}
 
@@ -517,23 +521,24 @@ book may look like this:
 \end{quotation}
 
 You finish your first draft and email it to a friend to hear their opinion. But
-your friend's printer can only print black and white, and so both dimensions come
-out the same.
+your friend's printer can only print black and white, and so both dimensions
+come out the same.
 
 After some thought, you decide to use italics for one dimension and upright
 letters for the other. You change each paragraph of the book by hand. Halfway
-through, you remember that you have already used italics for emphasis, for example
-in \enquote{{\color[HTML]{2E7D32} Are you gonna eat \emph{that}?}}. So now you also
-have to check each paragraph for emphasis, and change it to something else first.
+through, you remember that you have already used italics for emphasis, for
+example in \enquote{{\color[HTML]{2E7D32} Are you gonna eat \emph{that}?}}. So
+now you also have to check each paragraph for emphasis, and change it to
+something else first.
 
 The cause of all this work is that your WYSIWYG editor does not know what the
 green paragraphs have in common (they happen in the same dimension). It only
 remembers that you want these words in green, those in red, and that one in
-italics. If you want a different style, you have to go over everything again, and
-change each and every paragraph and word by hand.
+italics. If you want a different style, you have to go over everything again,
+and change each and every paragraph and word by hand.
 
 Wouldn't it be nice if you could tell your editor that \enquote{these paragraphs
-  happen in dimension A}? Then you could decide later that all such paragraphs are
+happen in dimension A}? Then you could decide later that all such paragraphs are
 green, or use a different font. This is exactly what logical markup does.
 
 \subsection{Your First Text Command}
@@ -547,8 +552,8 @@ It is short for \enquote{emphasize} and does exactly that: it emphasizes the
 \begin{example}
 Are you gonna eat \emph{that}?
 \end{example}
-Put the code on the left into the body of your document, and you get the output on
-the right in your PDF file. You can use \autoref{mini} as a template.
+Put the code on the left into the body of your document, and you get the output
+on the right in your PDF file. You can use \autoref{mini} as a template.
 
 As you can see, \LaTeX{} sets the emphasized text in italics. But \csi{emph}
 \emph{does not} mean \enquote{write this text in italics}. It is much smarter
@@ -560,8 +565,8 @@ Are you gonna eat \emph{that}?
 This time, it changed the font back to upright.
 
 Use the \csi{emph} command only to emphasize text, and for nothing else, even if
-the output would look the same. If you stick to this rule, you can later choose a
-different form of emphasis: you change the definition of \csi{emph}, and
+the output would look the same. If you stick to this rule, you can later choose
+a different form of emphasis: you change the definition of \csi{emph}, and
 everything that only \emph{happened} to be in italics stays as it is.
 \begin{example}
   \RenewCommandCopy{\emph}{\strong}%!hide
@@ -570,24 +575,24 @@ Are you gonna eat \emph{that}?
 
 \subsection{Your First Environment}
 
-If you have played with the \csi{emph} command a bit, you may have noticed that it
-fails when you put several paragraphs inside it. This is the case for many
+If you have played with the \csi{emph} command a bit, you may have noticed that
+it fails when you put several paragraphs inside it. This is the case for many
 \LaTeX{} commands that are made for short pieces of text. The restriction helps
 you to find a forgotten closing brace: \LaTeX{} complains at the end of the
-paragraph, and not at the end of the document. For longer pieces of text, \LaTeX{}
-has \emph{environments}.
+paragraph, and not at the end of the document. For longer pieces of text,
+\LaTeX{} has \emph{environments}.
 
 An environment starts with the \csi{begin} command and ends with the \csi{end}
-command. You have already seen one: the \cargv{document} environment, which holds
-the body of the document. Every \LaTeX{} document has exactly one of these. Let us
-introduce another one, which is not very useful in practice, but easy to
-understand. It is the \ei{em} environment, short for
-\enquote{emphasize}.\footnote{It is not very useful because there is little reason
-  to emphasize more than one paragraph. Emphasis only works if you use it with
-  restraint. If everything is emphasized, then nothing is.}
+command. You have already seen one: the \cargv{document} environment, which
+holds the body of the document. Every \LaTeX{} document has exactly one of
+these. Let us introduce another one, which is not very useful in practice, but
+easy to understand. It is the \ei{em} environment, short for
+\enquote{emphasize}.\footnote{It is not very useful because there is little
+reason to emphasize more than one paragraph. Emphasis only works if you use it
+with restraint. If everything is emphasized, then nothing is.}
 \begin{example}
 \begin{em}
-  This paragraph is emphasised.
+  This paragraph is emphasized.
 
   This one is \emph{too}.
 \end{em}
@@ -596,15 +601,15 @@ understand. It is the \ei{em} environment, short for
 \subsection{Summary}
 
 With logical markup, the structure of a document becomes a part of the document
-itself. Instead of \enquote{write this in green and that word in italics}, we say
-\enquote{this text happens in dimension A, and that word is emphasized}. We can
-decide later how the text in \enquote*{dimension A} and the emphasized words look,
-and we can change our mind as often as we like.
+itself. Instead of \enquote{write this in green and that word in italics}, we
+say \enquote{this text happens in dimension A, and that word is emphasized}. We
+can decide later how the text in \enquote*{dimension A} and the emphasized words
+look, and we can change our mind as often as we like.
 
-Imagine that you had written your novel in \LaTeX{}, with an environment for each
-dimension and with \csi{emph} for emphasis. To produce a black and white version,
-you would only change the definitions of the two environments. Your friend could
-already be reading.
+Imagine that you had written your novel in \LaTeX{}, with an environment for
+each dimension and with \csi{emph} for emphasis. To produce a black and white
+version, you would only change the definitions of the two environments. Your
+friend could already be reading.
 
 You will learn later how to define your own commands and environments. First we
 introduce many of the standard ones, which come with \LaTeX{} itself or with
@@ -613,14 +618,14 @@ packages.
 \section{Packages}\index{package}
 
 While you write your document, you will probably find some problems that basic
-\LaTeX{} cannot solve. If you want to include \wi{graphics}, \wi{colored text}, or
-source code from a file, you need to extend \LaTeX{}. Such extensions are called
-packages. You load a package with the
+\LaTeX{} cannot solve. If you want to include \wi{graphics}, \wi{colored text},
+or source code from a file, you need to extend \LaTeX{}. Such extensions are
+called packages. You load a package with the
 \begin{lscommand}
   \csi{usepackage}[options: o, package: m]
 \end{lscommand}
-command. Here, \carg{package} is the name of the package, and \carg{options} is a
-list of keywords that switch on special features of the package. The
+command. Here, \carg{package} is the name of the package, and \carg{options} is
+a list of keywords that switch on special features of the package. The
 \csi{usepackage} command goes into the preamble of the document. See
 \autoref{sec:structure} for details.
 
@@ -630,8 +635,8 @@ other versions of these packages than the ones we used, and then the output may
 look a little different. For each package, we point to an entry in our
 bibliography. There you can see which version we used. To see which versions you
 have, look at the \eei{.log} file that \LaTeX{} writes when it processes your
-document. It lists the version and the release date of each package. If the dates
-are not many years apart, you should be fine.
+document. It lists the version and the release date of each package. If the
+dates are not many years apart, you should be fine.
 
 \LaTeX{} distributions come with many packages already installed. To read the
 documentation of a package, use the command \texttt{texdoc}, for example
@@ -677,33 +682,33 @@ documentation of a package, use the command \texttt{texdoc}, for example
 
 \section{The Structure of Text and Language}
 \secby{Hanspeter Schmid}{hanspi@schmid-werren.ch}
-The main point of writing a text is to convey ideas, information, or knowledge to
-the reader. Readers understand the text better if these ideas are well
-structured. And they see and feel this structure much better if the typographical
-form reflects the logical and semantic structure of the content.
+The main point of writing a text is to convey ideas, information, or knowledge
+to the reader. Readers understand the text better if these ideas are well
+structured. And they see and feel this structure much better if the
+typographical form reflects the logical and semantic structure of the content.
 
-\LaTeX{} is different from other typesetting systems in that you only have to tell
-it the logical and semantic structure of a text. It then derives the
+\LaTeX{} is different from other typesetting systems in that you only have to
+tell it the logical and semantic structure of a text. It then derives the
 typographical form of the text according to the \enquote{rules} given in the
 document class and in the packages.
 
 The most important text unit in \LaTeX{} (and in typography) is the
 \wi{paragraph}. We call it \enquote{text unit} because a paragraph is the
 typographical form that should reflect one coherent thought, or one idea. If a
-new thought begins, begin a new paragraph. If not, use line breaks at most. If in
-doubt about paragraph breaks, think about your text as a conveyor of ideas and
-thoughts. If you have a paragraph break, but the old thought continues, remove
-the break. If a totally new line of thought occurs in the same paragraph, break
-the paragraph there.
+new thought begins, begin a new paragraph. If not, use line breaks at most. If
+in doubt about paragraph breaks, think about your text as a conveyor of ideas
+and thoughts. If you have a paragraph break, but the old thought continues,
+remove the break. If a totally new line of thought occurs in the same paragraph,
+break the paragraph there.
 
 Most people completely underestimate the importance of well-placed paragraph
-breaks. Many do not even know what a paragraph break means. And in \LaTeX{}, it is
-possible to produce one without noticing. This mistake is especially easy to make
-around equations. You have already learned in \autoref{sec:spaces} that an empty
-line in the source code starts a new paragraph. Look at the following examples,
-and figure out why there is sometimes an empty line before or after the equation,
-and sometimes not. (Ignore the equations themselves. They are not important
-here.)
+breaks. Many do not even know what a paragraph break means. And in \LaTeX{}, it
+is possible to produce one without noticing. This mistake is especially easy to
+make around equations. You have already learned in \autoref{sec:spaces} that an
+empty line in the source code starts a new paragraph. Look at the following
+examples, and figure out why there is sometimes an empty line before or after
+the equation, and sometimes not. (Ignore the equations themselves. They are not
+important here.)
 
 \begin{example}[standalone, paperwidth=5cm, paperheight=4cm]
 \begin{document}%!hide
@@ -746,28 +751,28 @@ transistor model. \ldots
 \end{example}
 
 The next smaller text unit is the sentence. In the tradition that \LaTeX{}
-follows for English texts, the space after a period that ends a sentence is larger
-than the space after a period that ends an abbreviation. \LaTeX{} tries to figure
-out which one you wanted. If it guesses wrong, you must tell it what you want. We
-explain how in the next chapter.
+follows for English texts, the space after a period that ends a sentence is
+larger than the space after a period that ends an abbreviation. \LaTeX{} tries
+to figure out which one you wanted. If it guesses wrong, you must tell it what
+you want. We explain how in the next chapter.
 
 Even the parts of a sentence have a structure. Most languages have very
 complicated punctuation rules. But in many languages (including German and
-English), you will get almost every comma right if you remember what it represents:
-a short stop in the flow of language. If you are not sure where to put a comma,
-read the sentence aloud, and take a short breath at every comma. If this feels
-awkward in some place, delete that comma. If you feel the urge to breathe (or make
-a short stop) in some other place, insert a comma.
+English), you will get almost every comma right if you remember what it
+represents: a short stop in the flow of language. If you are not sure where to
+put a comma, read the sentence aloud, and take a short breath at every comma. If
+this feels awkward in some place, delete that comma. If you feel the urge to
+breathe (or make a short stop) in some other place, insert a comma.
 
-Finally, structure the paragraphs of your text at a higher level too, and put them
-into chapters, sections, subsections, and so on.
+Finally, structure the paragraphs of your text at a higher level too, and put
+them into chapters, sections, subsections, and so on.
 
 \section{Files You Might Encounter}
 
 When you work with \LaTeX{}, you will soon find yourself in a maze of files with
-various \wi{extension}s, and probably without a clue. The following list explains
-the \wi{file types} you might encounter. It is not complete. If you miss one that
-you think is important, please tell us.
+various \wi{extension}s, and probably without a clue. The following list
+explains the \wi{file types} you might encounter. It is not complete. If you
+miss one that you think is important, please tell us.
 
 \begin{description}
 
@@ -778,8 +783,8 @@ you think is important, please tell us.
   \item[\eei{.dtx}] Documented \TeX{}. Most \LaTeX{} packages are distributed in
         this format. If you process a \eei{.dtx} file with \LaTeX{}, you get the
         documentation of the package and of its code.
-  \item[\eei{.ins}] The installer for the \eei{.dtx} file of the same name. If you
-        download a \LaTeX{} package from the Internet, you normally get a
+  \item[\eei{.ins}] The installer for the \eei{.dtx} file of the same name. If
+        you download a \LaTeX{} package from the Internet, you normally get a
         \eei{.dtx} file and an \eei{.ins} file. Run \LaTeX{} on the \eei{.ins}
         file to unpack the \eei{.dtx} file.
   \item[\eei{.cls}] A document class. It defines what your document looks like.
@@ -789,24 +794,24 @@ you think is important, please tell us.
   \item[\eei{.fd}] A font description file. It tells \LaTeX{} about new fonts.
 \end{description}
 
-\LaTeX{} and its helpers generate the following files when you process your input
-file:
+\LaTeX{} and its helpers generate the following files when you process your
+input file:
 \begin{description}
   \item[\eei{.log}] A detailed account of what happened during the last run.
-  \item[\eei{.toc}] All your section headings. \LaTeX{} reads this file in the next
-        run to produce the table of contents.
+  \item[\eei{.toc}] All your section headings. \LaTeX{} reads this file in the
+        next run to produce the table of contents.
   \item[\eei{.lof}] The same for the list of figures.
   \item[\eei{.lot}] The same again for the list of tables.
-  \item[\eei{.aux}] Another file that carries information from one run to the next,
-        for example everything that \LaTeX{} needs for cross-references.
+  \item[\eei{.aux}] Another file that carries information from one run to the
+        next, for example everything that \LaTeX{} needs for cross-references.
   \item[\eei{.bcf}] If you use \pai{biblatex}, \LaTeX{} stores here what
         \hologo{biber} needs to know to produce your bibliography.
   \item[\eei{.bbl}] The bibliography produced by \hologo{biber}, ready for
         inclusion in the next run.
-  \item[\eei{.idx}] All the words for the index, if your document has one. Process
-        this file with \texttt{makeindex}. See \autoref{sec:indexing} on
+  \item[\eei{.idx}] All the words for the index, if your document has one.
+        Process this file with \texttt{makeindex}. See \autoref{sec:indexing} on
         \autopageref{sec:indexing} for more information on indexes.
-  \item[\eei{.ind}] The processed \eei{.idx} file, ready for inclusion in the next
-        run.
+  \item[\eei{.ind}] The processed \eei{.idx} file, ready for inclusion in the
+        next run.
   \item[\eei{.ilg}] The log file of \texttt{makeindex}.
 \end{description}
