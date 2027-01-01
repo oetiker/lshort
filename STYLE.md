@@ -32,13 +32,13 @@ so that many authors can sound like one.
   The passive is fine when nobody cares who does it.
 - Explain a technical term where it first appears.
 - First say what to do, then what to avoid.
-- Leave out "simply", "just", "easily", and "of course" when they only claim that
-  something is easy. If it were, nobody would be reading about it.
+- Leave out "simply", "just", "easily", and "of course" when they only claim
+  that something is easy. If it were, nobody would be reading about it.
 
 ## Time
 
-- Do not write "recently", "nowadays", or "these days". The first appeared
-  in 1995, and some of its sentences are still here.
+- Do not write "recently", "nowadays", or "these days". The first edition
+  appeared in 1995, and some of its sentences are still here.
 - Give a year or a version number, or leave the time out.
 - Check technical statements against the current documentation of the package.
 
@@ -49,7 +49,8 @@ so that many authors can sound like one.
   This" and not "Like this".
 - Use the [serial comma][serial comma] when enumerating things, for example, "I
   like chocolate, candies, and lollipops".
-- In the LaTeX source, use `\enquote` for quotations instead of ``` `` ``` and `''`.
+- In the LaTeX source, use `\enquote` for quotations instead of ``` `` ```
+  and `''`.
 - When quoting things, use the "logical" or ["British" style][quote style] for
   quotations, that is, "like this", and not "like this."
 - If a sentence contains a phrase in parentheses, place the punctuation outside
