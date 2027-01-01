@@ -1,0 +1,4 @@
+[codespell]
+builtin = clear,rare,en-GB_to_en-US
+# LaTeX commands that look like British spelling or typing errors
+ignore-regex = \bmultline\b|\\(metre|litre)\b|\btothe\b|\\DeclareSIUnit(\[[^]]*\])?\{[^}]*\}

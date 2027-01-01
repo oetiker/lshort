@@ -19,17 +19,24 @@ BIBER=biber --input-directory=src --output-directory=$(OUTPUT_DIR)
 PDFLATEX_DEBUG_ARGS=--synctex=1 --file-line-error
 MAKEINDEX=makeindex -s src/lshort.ist 
 
+# Files that follow STYLE.md. Add a chapter when its edit is complete.
+SPELL_FILES = STYLE.md CONTRIBUTING.MD
+CODESPELL ?= uvx codespell@2.4.3
+
 export TEXINPUTS::=src:src/examples:$(OUTPUT_DIR):$(TEXINPUTS)
 export VERSION
 export GITHUB_SHA
 
-.PHONY: quick all lulu indent clean
+.PHONY: quick all lulu indent spell clean
 
 # The default targets
 all: lshort.pdf lshort-letter.pdf lshort-a5.pdf
 
 indent:
 	latexindent -w -m -l .localSettings.yaml src/*.tex
+
+spell:
+	$(CODESPELL) $(SPELL_FILES)
 
 %.pdf: $(FILES) $(OUTPUT_DIR)
 	$(PDFLATEX) $(basename $@)

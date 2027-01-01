@@ -24,6 +24,21 @@ jobs:
           cancel_others: 'true'
           paths: '["src/**", "Makefile", ".chktexrc", ".localSettings.yaml", ".github/workflows/**"]'
 
+  # Independent of skip_check, so that a change of its config always runs it
+  spell:
+    name: Check Spelling
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v7
+
+      - name: Install codespell
+        run: pipx install codespell==2.4.3
+
+      - name: Run codespell
+        run: make spell CODESPELL=codespell
+
   check:
     name: Check LaTeX
     needs: skip_check
