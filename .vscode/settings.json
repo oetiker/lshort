@@ -1,7 +1,7 @@
 {
     "ltex.additionalRules.enablePickyRules": true,
-    "ltex.additionalRules.motherTongue": "en-GB",
-    "ltex.language": "en-GB",
+    "ltex.additionalRules.motherTongue": "en-US",
+    "ltex.language": "en-US",
     "ltex.checkFrequency": "manual",
     "latex-workshop.latex.external.build.command": "make",
     "latex-workshop.latex.external.build.args": [

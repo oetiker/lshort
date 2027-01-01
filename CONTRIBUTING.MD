@@ -29,21 +29,6 @@ reviewed.
 
 ## Text
 
-- Use American spelling for words, for example, center instead of centre.
-- Chapter and section titles are using [title case][title case], that is, "Like
-  This" and not "Like this".
-- Use [serial comma][serial comma], when enumerating things, for example, "I
-  like chocolate, candies, and lollipops".
-- Use `\enquote` for quotations instead of ``` `` ``` and `''`.
-- When quoting things, use the "logical" or ["British" style][quote style] for
-  quotations, that is, "like this", and not "like this."
-- When speaking in first person use the plural form, for example, "We recommend
-  you to use this tool".
-- If a sentence contains a phrase in parentheses, the punctuation should be
-  placed outside the parentheses (like this). (If full sentences are bracketed,
-  the punctuation should stay inside.)
-
-[quote style]:
-    https://en.wikipedia.org/wiki/Quotation_marks_in_English#British_practice
-[serial comma]: https://en.wikipedia.org/wiki/Serial_comma
-[title case]: https://en.wikipedia.org/wiki/Title_case
+Please follow the [style guide](STYLE.md). It covers the voice of the booklet,
+spelling, and punctuation. Run `make spell` to check the spelling of the files
+that are already edited; it needs [uv](https://docs.astral.sh/uv/).
