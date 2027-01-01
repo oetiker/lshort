@@ -24,7 +24,8 @@ jobs:
           cancel_others: 'true'
           paths: '["src/**", "Makefile", ".chktexrc", ".localSettings.yaml", ".github/workflows/**"]'
 
-  # Independent of skip_check, so that a change of its config always runs it
+  # Independent of skip_check, so that a change of its config always runs it.
+  # A change of .md files alone does not start this workflow at all.
   spell:
     name: Check Spelling
     runs-on: ubuntu-latest

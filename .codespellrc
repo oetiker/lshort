@@ -1,4 +1,4 @@
 [codespell]
 builtin = clear,rare,en-GB_to_en-US
-# LaTeX commands that look like British spelling or typing errors
-ignore-regex = \bmultline\b|\\(metre|litre)\b|\btothe\b|\\DeclareSIUnit(\[[^]]*\])?\{[^}]*\}
+# LaTeX commands, one label, and one correct word that look like errors
+ignore-regex = \bmultline\b|\\(metre|litre)\b|\btothe\b|\\DeclareSIUnit(\[[^]]*\])?\{[^}]*\}|\{specialities\}|\bPhD theses\b

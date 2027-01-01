@@ -5,7 +5,7 @@ so that many authors can sound like one.
 
 ## Voice
 
-- The authors are "we", also when only one of us had the idea. Do not use "I".
+- The authors are "we", even when only one of us had the idea. Do not use "I".
 - The reader is "you". Talk to them directly.
 - People in general are "they": "an author gives their manuscript to a
   publisher". Use names and the right pronouns for real persons.
@@ -31,30 +31,30 @@ so that many authors can sound like one.
 - Say who does what: "LaTeX ignores the spaces", not "the spaces are ignored".
   The passive is fine when nobody cares who does it.
 - Explain a technical term where it first appears.
-- Say what to do first, and then what to avoid.
-- Leave out "simply", "just", "easily", and "of course". If it were that simple,
-  nobody would be reading about it.
+- First say what to do, then what to avoid.
+- Leave out "simply", "just", "easily", and "of course" when they only claim that
+  something is easy. If it were, nobody would be reading about it.
 
 ## Time
 
-- Do not write "recently", "nowadays", "these days", or "modern". The first
-  edition appeared in 1995, and some of its sentences are still here.
+- Do not write "recently", "nowadays", or "these days". The first appeared
+  in 1995, and some of its sentences are still here.
 - Give a year or a version number, or leave the time out.
 - Check technical statements against the current documentation of the package.
 
 ## Mechanics
 
 - Use American spelling (`center`, `color`). `make spell` checks this.
-- Chapter and section titles are using [title case][title case], that is, "Like
+- Use [title case][title case] for chapter and section titles, that is, "Like
   This" and not "Like this".
-- Use [serial comma][serial comma], when enumerating things, for example, "I
+- Use the [serial comma][serial comma] when enumerating things, for example, "I
   like chocolate, candies, and lollipops".
-- Use `\enquote` for quotations instead of ``` `` ``` and `''`.
+- In the LaTeX source, use `\enquote` for quotations instead of ``` `` ``` and `''`.
 - When quoting things, use the "logical" or ["British" style][quote style] for
   quotations, that is, "like this", and not "like this."
-- If a sentence contains a phrase in parentheses, the punctuation should be
-  placed outside the parentheses (like this). (If full sentences are bracketed,
-  the punctuation should stay inside.)
+- If a sentence contains a phrase in parentheses, place the punctuation outside
+  the parentheses (like this). (If a full sentence is in parentheses, keep its
+  punctuation inside.)
 
 [quote style]:
     https://en.wikipedia.org/wiki/Quotation_marks_in_English#British_practice
@@ -69,10 +69,12 @@ Use one spelling for each term:
 - `command line` (noun), `command-line` (before a noun)
 - `filename`, `preamble`, `whitespace`
 - `formulae`, as in the title of the math chapter
-- `macOS`, `Unix`, `Linux`, `Windows`
+- `macOS`, `Unix`, `Linux`, `Windows`. The macro `\Unix{}` prints "Unix-like".
 - `PDF`, `Unicode`, `UTF-8`, `OpenType`
 - In the LaTeX source, write names with their commands: `\LaTeX{}`, `\TeX{}`,
-  `\hologo{LuaLaTeX}`, and `\pai{...}` for packages
+  `\hologo{LuaLaTeX}`
+- Write package names with `\pai*{...}` where the package is introduced, because
+  this form adds its citation. Use `\pai{...}` everywhere else
 
 ## Examples of the Tone
 
@@ -89,9 +91,9 @@ Three sentences from the booklet that have the right tone:
 
 And one passage before and after an edit:
 
-> **Before:** In this, case you should use `\RenewDocumentCommand`. It works the
-> same way as the former command, but raises an error if a command with the given
-> name is *not* already defined.
+> **Before:** In this, case you should use `\RenewDocumentCommand`. It works
+> the same way as the former command, but raises an error if a command with the
+> given name is *not* already defined.
 >
-> **After:** In this case, use `\RenewDocumentCommand`. It is just as fussy, only
-> the other way round: it complains if the command does *not* exist yet.
+> **After:** In this case, use `\RenewDocumentCommand`. It is just as fussy,
+> only the other way round: it complains if the command does *not* exist yet.
