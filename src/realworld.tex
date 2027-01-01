@@ -1,6 +1,6 @@
 % The Not So Short Introduction to LaTeX
 %
-% Copyright (C) 1995--2022 Tobias Oetiker, Marcin Serwin, Hubert Partl,
+% Copyright (C) 1995--2027 Tobias Oetiker, Marcin Serwin, Hubert Partl,
 % Irene Hyna, Elisabeth Schlegl and Contributors.
 %
 % This document is free software: you can redistribute it and/or modify it
@@ -639,7 +639,7 @@ command. In \LaTeX{}, you can define your own commands to replace
 complicated sequences producing given text.
 
 For example, let's imagine that you are writing an article about Polish
-notation. In doing so, you may have to refer to the the inventor of the
+notation. In doing so, you may have to refer to the inventor of the
 notation, Jan Łukasiewicz. His last name may not be easy to remember or
 type for someone who does not speak Polish. It also starts with letter
 \enquote*{Ł}, which may not be easily accessible on your keyboard, so
@@ -1148,9 +1148,9 @@ about Humpty Dumpty.
 
 When writing about \LaTeX{}, or other programming languages, you often need to
 insert short code snippets like this \verb|\LaTeX{}|. While you could escape
-all the characters, this would quickly become rather tiresome, especially for
-longer pieces of code where correct spacing is crucial for readability
-(multiple spaces being collapsed by \LaTeX{} to singles).
+all the special characters, this would quickly become rather tiresome,
+especially for longer pieces of code where correct spacing is crucial for
+readability (multiple spaces being collapsed by \LaTeX{} to singles).
 We will present three solutions to this problem.
 
 \subsection{Verbatim}\label{sec:verbatim}
@@ -1480,7 +1480,7 @@ Once you meet these requirements, you can use the package in a manner similar to
 the previous approach with \pai{listings}. It provides
 \begin{lscommand}
   \csi{mintinline}[options:o, language:m, code:m] \\
-  \csi{inputminted}[options:o, language:m, code:m] \\
+  \csi{inputminted}[options:o, language:m, filename:m] \\
   \ei*{minted}[options:o, language:m]
 \end{lscommand}
 In contrast to \pai{listings}, the \carg{language} is a required parameter.
@@ -2536,7 +2536,7 @@ command. It orders \LaTeX{} to immediately place all floats remaining in the
 queues and then start a new page. \csi{cleardoublepage} even goes to a new
 right-hand page.
 
-\subsection{Createing your own Float-Types}
+\subsection{Creating your own Float-Types}
 
 If you want to have other float types besides \enquote{Table} and
 \enquote{Figure}, use the \pai*{newfloat} package. It provides the
