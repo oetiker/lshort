@@ -61,7 +61,7 @@ See our [contributing guide](CONTRIBUTING.MD).
 ## Copyright
 
 The book is released under the GPLv3 (or later) license. Full text can be found
-[here](LICENSE). Copyright © 1995-2022 Tobias Oetiker, Marcin Serwin, Hubert
+[here](LICENSE). Copyright © 1995-2027 Tobias Oetiker, Marcin Serwin, Hubert
 Partl, Irene Hyna, Elisabeth Schlegl and Contributors.
 
 The title page [illustration](src/images/title-illustration.svg) by [Roman

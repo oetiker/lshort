@@ -1,5 +1,11 @@
 ## UNRELEASED
 
+- show `filename` instead of `code` as the last argument of `\inputminted` in
+  the section on code listings (#108) / iampi31415
+- say that only the special characters need escaping in code snippets, and
+  correct the section title `Createing your own Float-Types` and two repeated
+  words (#108) / iampi31415, @oetiker
+- extend the copyright years to 2027 (#108) / iampi31415
 - correct the explanation of the spacing around `+` in the aligned equation
   examples: the `IEEEeqnarray` example needs an empty group `{}`, not an extra
   `\negmedspace` / Christoph Hamburger
