@@ -60,6 +60,11 @@ Tobias Oetiker chose A.
   > **After:** In this case, use `\RenewDocumentCommand`. It is just as fussy,
   > only the other way round: it complains if the command does *not* exist yet.
 
+- Tobias Oetiker decides on language and tone. Marcin Serwin works on content and
+  probably does not take part in the edit.
+- Tobias Oetiker reads every pull request. It is merged only after an explicit yes for
+  that pull request.
+
 American spelling was decided earlier, in `CONTRIBUTING.MD`.
 
 ## Design
@@ -140,7 +145,9 @@ The pull request text lists:
 
 Open issues: #56 (input files must be UTF-8) is a correction and goes into
 `basics.tex`. #80 (plots) and #81 (Beamer navigation symbols) ask for new content
-and stay open. #59 (babel) and #60 (xindex): see "Open questions".
+and stay open. #60 (xindex): the
+book keeps `makeindex`, states its limits correctly, and names `xindex` as the
+alternative. #59 (babel): see "Open question".
 
 ### 5. What must survive
 
@@ -160,13 +167,13 @@ and stay open. #59 (babel) and #60 (xindex): see "Open questions".
 - The changed pages of the PDF from CI are looked at, not only the source.
 - `CHANGES.md` has an entry that says what readers will notice.
 
-## Open questions
+## Open question
 
-1. Does the edit replace tools the book teaches (#59 babel for polyglossia, #60
-   xindex for makeindex), or only correct what the book says about them?
-2. Is the co-author, Marcin Serwin, part of the decisions about tone and content?
-3. Who reads and merges each pull request? `master` requires one approval, and the
-   owner cannot approve pull requests opened from their own account.
+Does the book keep teaching `polyglossia` (#59), and with which reason? The reason
+"it supports more languages" is not correct: babel documents about 300 languages
+on pdfTeX, LuaTeX, and XeTeX (CTAN, version 26.17, 2026-12-22). Proposal: keep
+`polyglossia` in this edit, describe babel fairly, and give the simple interface as
+the reason. A change to babel would be a project of its own after the edit.
 
 ## Left to the builder
 
