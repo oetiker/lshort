@@ -145,9 +145,12 @@ The pull request text lists:
 
 Open issues: #56 (input files must be UTF-8) is a correction and goes into
 `basics.tex`. #80 (plots) and #81 (Beamer navigation symbols) ask for new content
-and stay open. #60 (xindex): the
-book keeps `makeindex`, states its limits correctly, and names `xindex` as the
-alternative. #59 (babel): see "Open question".
+and stay open. #60 (xindex): the book
+keeps `makeindex`, states its limits correctly, and names `xindex` as the
+alternative. #59 (babel): the book keeps `polyglossia`, drops the word
+"venerable" and the claim that it replaces babel, and names babel as an
+alternative that is in wide use and actively maintained. It makes no claim that
+`polyglossia` supports more languages; babel supports more.
 
 ### 5. What must survive
 
@@ -166,14 +169,6 @@ alternative. #59 (babel): see "Open question".
   difference is explained in the pull request.
 - The changed pages of the PDF from CI are looked at, not only the source.
 - `CHANGES.md` has an entry that says what readers will notice.
-
-## Open question
-
-Does the book keep teaching `polyglossia` (#59), and with which reason? The reason
-"it supports more languages" is not correct: babel documents about 300 languages
-on pdfTeX, LuaTeX, and XeTeX (CTAN, version 26.17, 2026-12-22). Proposal: keep
-`polyglossia` in this edit, describe babel fairly, and give the simple interface as
-the reason. A change to babel would be a project of its own after the edit.
 
 ## Left to the builder
 
