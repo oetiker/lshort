@@ -16,13 +16,16 @@ The readers are LaTeX novices. Many of them are not native speakers either.
   book, including the chapters which are dry today.
 - Full edit: language errors, rewrites for clarity, factual correctness, and
   updates of dated content.
-- The quality stays after the edit: a written style guide and a check in CI.
+- The quality stays after the edit: a written style guide and a spelling
+  check in CI. The check finds spelling errors only; tone, grammar, and clarity
+  depend on `STYLE.md` and on review.
 
 ## Non-goals
 
 - No new topics and no new chapters.
 - No new order of chapters. Paragraphs may move inside a chapter.
-- No change of layout, fonts, page design, or build system.
+- No change of layout, fonts, or page design. The build system gets one new
+  target, `make spell`, and no other change.
 - No edit of `src/license.tex` (the GPL text) or of quotations.
 
 ## What would make this a failure
@@ -80,14 +83,21 @@ section of `CONTRIBUTING.MD` move there, so that each rule exists once. It adds:
 - **Word list:** one spelling per term, for example `Unicode`, `macOS`, `preamble`,
   `customize`, `color`, `behavior`, `center`.
 
-### 2. Language check in CI
+### 2. Spelling check in CI
 
 - A new job runs `codespell` with its standard and its British-to-American
   dictionaries on the chapters that are already edited. The list of files grows
-  with each chapter, so unedited chapters never make CI red.
-- Exceptions (command names, foreign words in examples) are in a config file in
-  the repository. The same command runs locally through `make spell`.
-- The editor settings in `.vscode/settings.json` change from `en-GB` to `en-US`.
+  with each chapter, so unedited chapters never make CI red. A chapter that is
+  split over several pull requests joins the list with its last part; until then
+  `make spell` is run by hand on the finished parts.
+- The job does not depend on `skip_check`, so a change of its config always runs
+  it. Changes of `STYLE.md` travel with a chapter, because CI ignores pull
+  requests that touch only `.md` files and the required checks would never report.
+- Exceptions (command names such as `multline` and `\litre`, foreign words in
+  examples) are in a config file in the repository. They match a pattern or a line
+  where the same word can also occur in normal text. The same command runs locally through `make spell`.
+- The editor settings in `.vscode/settings.json` change from `en-GB` to `en-US`,
+  and `ltex.disabledRules.en-GB.txt` is renamed to match.
 - The job is not a required check at first. Making it one is a change of the
   branch protection and is the decision of the repository owner.
 
@@ -98,13 +108,13 @@ section of `CONTRIBUTING.MD` move there, so that each rule exists once. It adds:
 | 1 | Style guide and CI check | `STYLE.md`, `CONTRIBUTING.MD`, CI, `Makefile` |
 | 2 | Trial: LaTeX Basics | `basics.tex` |
 | 3-5 | Real world, in three parts at section borders | `realworld.tex` |
-| 6-7 | Mathematics, in two parts | `math.tex` |
-| 8 | Bibliographies | `bibliography.tex` |
-| 9 | Specialities | `spec.tex` |
-| 10 | Graphics | `graphic.tex` |
-| 11-13 | Customizing, in three parts | `custom.tex` |
-| 14 | Appendices | `appendix.tex`, `deprecated.tex` |
-| 15 | Preface, title, thanks, and a last pass for consistency | `overview.tex`, `title.tex`, `contrib.tex`, `copyright.tex` |
+| 6-8 | Mathematics, in three parts | `math.tex` |
+| 9 | Bibliographies | `bibliography.tex` |
+| 10 | Specialties (title in American spelling, label unchanged) | `spec.tex` |
+| 11 | Graphics | `graphic.tex` |
+| 12-14 | Customizing, in three parts | `custom.tex` |
+| 15 | Appendices | `appendix.tex`, `deprecated.tex` |
+| 16 | Preface, title, thanks, and a last pass for consistency | `overview.tex`, `title.tex`, `contrib.tex`, `copyright.tex`, `README.md`, visible text in `lshort.sty` and `lshort.bib` |
 
 The preface comes last because it describes the other chapters. The next pull
 request starts after the previous one is merged, because its review changes the
@@ -112,7 +122,8 @@ style guide. Review comments about tone go into `STYLE.md` as new rules or model
 
 ### 4. Work on one chapter
 
-Separate commits, in this order, so that each can be reviewed on its own:
+Separate commits, in this order, so that each can be reviewed on its own. If
+`latexindent` changes the file before any edit, that is a commit of its own, first.
 
 1. **Facts and updates.** Check each technical statement against the current
    package documentation, LaTeX News, or a test document. Remove or update dated
@@ -127,8 +138,9 @@ The pull request text lists:
 - open questions to the authors. A fact that cannot be confirmed is not changed
   silently; it is listed here.
 
-Open issues that concern the chapter (#56, #59, #60, #80, #81) are read at the
-start. Corrections go in; requests for new content stay open.
+Open issues: #56 (input files must be UTF-8) is a correction and goes into
+`basics.tex`. #80 (plots) and #81 (Beamer navigation symbols) ask for new content
+and stay open. #59 (babel) and #60 (xindex): see "Open questions".
 
 ### 5. What must survive
 
@@ -141,11 +153,20 @@ start. Corrections go in; requests for new content stay open.
 
 - CI is green: ChkTeX, the build of all three PDFs, and the language check.
 - The build log has no new undefined references and no new overfull boxes
-  compared with `master`.
+  compared with a build of the commit the branch started from. This covers all
+  three PDFs. CI on `master` often skips the build, so it cannot be the baseline.
 - The labels, index entries, and citations before and after are compared. Each
   difference is explained in the pull request.
 - The changed pages of the PDF from CI are looked at, not only the source.
 - `CHANGES.md` has an entry that says what readers will notice.
+
+## Open questions
+
+1. Does the edit replace tools the book teaches (#59 babel for polyglossia, #60
+   xindex for makeindex), or only correct what the book says about them?
+2. Is the co-author, Marcin Serwin, part of the decisions about tone and content?
+3. Who reads and merges each pull request? `master` requires one approval, and the
+   owner cannot approve pull requests opened from their own account.
 
 ## Left to the builder
 
