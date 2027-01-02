@@ -529,8 +529,10 @@ activate your languages.
 
 To typeset Arabic, you can use the Iran Nastaliq font~\cite{font:IranNastaliq},
 developed by the Supreme Council of Information and Communication Technology and
-updated by Mohammad Saleh Souzanchi. Install it in your system first. The option
-\cargv{Script=Arabic} gives the letters the correct shapes.
+updated by Mohammad Saleh Souzanchi. Install it in your system first. Two
+options make sure that the letters are joined: \cargv{Script=Arabic} selects
+their shapes, and \cargv{Renderer=Node} replaces HarfBuzz, the default renderer
+of \pai{polyglossia}, which prints the letters of this font unjoined.
 \begin{example}[standalone, template=empty, paperwidth=0.35\linewidth, paperheight=4cm]
 \documentclass{article}
 
@@ -546,7 +548,8 @@ updated by Mohammad Saleh Souzanchi. Install it in your system first. The option
 }
 %!hideend
 \newfontfamily\arabicfont[
-  Script=Arabic
+  Script=Arabic,
+  Renderer=Node
 ]{Iran Nastaliq}
 
 \begin{document}
