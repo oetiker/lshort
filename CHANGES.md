@@ -12,6 +12,7 @@
   that need XeLaTeX are marked as such @oetiker
 - join the Arabic letters in the example on right-to-left languages. They were
   printed one by one; the font needs the option `Renderer=Node` @oetiker
+- name Hossein Zahedi as the developer of the font Iran Nastaliq @oetiker
 - present `babel` as an alternative to `polyglossia` that is in wide use and
   actively maintained, not as its outdated predecessor (#59)
   / Daniel Flipo
