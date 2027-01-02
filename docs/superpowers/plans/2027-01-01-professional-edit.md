@@ -38,14 +38,14 @@
 
 **Files:**
 - Create: `STYLE.md`
-- Modify: `CONTRIBUTING.MD` (section "Text"), `MANIFEST`, `.vscode/settings.json`
+- Modify: `CONTRIBUTING.md` (section "Text"), `MANIFEST`, `.vscode/settings.json`
 - Rename: `.vscode/ltex.disabledRules.en-GB.txt` to `.vscode/ltex.disabledRules.en-US.txt`
 
 **Interfaces:**
 - Produces: `STYLE.md` with the sections Voice, Humor, Clarity, Time, Mechanics, Word List, Examples of the Tone. Later tasks follow it, and add review comments to it as rules.
 
-- [ ] **Step 1:** Write `STYLE.md` from design section 1 and the Global Constraints. Move all rules from "Text" in `CONTRIBUTING.MD` to Mechanics, unchanged in meaning. The spelling rule becomes "Use American spelling (`center`, `color`)", because the spelling check also reads this file. Examples of the Tone holds the `\RenewDocumentCommand` before/after sample and three original sentences: "turns ugly or stunning, depending on your abilities", "to protect your sanity", and the hamster who never grasps Logical Markup. The word list names only the correct form of each term.
-- [ ] **Step 2:** Replace the "Text" section in `CONTRIBUTING.MD` by one sentence that links to `STYLE.md`. Add `STYLE.md` to `MANIFEST`.
+- [ ] **Step 1:** Write `STYLE.md` from design section 1 and the Global Constraints. Move all rules from "Text" in `CONTRIBUTING.md` to Mechanics, unchanged in meaning. The spelling rule becomes "Use American spelling (`center`, `color`)", because the spelling check also reads this file. Examples of the Tone holds the `\RenewDocumentCommand` before/after sample and three original sentences: "turns ugly or stunning, depending on your abilities", "to protect your sanity", and the hamster who never grasps Logical Markup. The word list names only the correct form of each term.
+- [ ] **Step 2:** Replace the "Text" section in `CONTRIBUTING.md` by one sentence that links to `STYLE.md`. Add `STYLE.md` to `MANIFEST`.
 - [ ] **Step 3:** Change both `en-GB` values in `.vscode/settings.json` to `en-US` and rename the rules file with `git mv`.
 - [ ] **Step 4:** Check: `git grep -n "en-GB" -- .vscode` prints nothing, and every bullet of the old "Text" section has its counterpart in `STYLE.md`.
 - [ ] **Step 5:** Commit: "Add a style guide for the text of the book".
@@ -60,7 +60,7 @@
 - Produces: `make spell`, and the make variable `SPELL_FILES`, to which each finished chapter is added.
 
 - [ ] **Step 1:** Write `.codespellrc`: `builtin = clear,rare,en-GB_to_en-US`, and an `ignore-regex` that covers `multline`, `\metre`, `\litre`, the bare word `tothe`, and the argument of `\DeclareSIUnit`.
-- [ ] **Step 2:** Add to the `Makefile`: `CODESPELL ?= uvx codespell@2.4.3`, `SPELL_FILES = STYLE.md CONTRIBUTING.MD`, and the phony target `spell` that runs `$(CODESPELL) $(SPELL_FILES)`.
+- [ ] **Step 2:** Add to the `Makefile`: `CODESPELL ?= uvx codespell@2.4.3`, `SPELL_FILES = STYLE.md CONTRIBUTING.md`, and the phony target `spell` that runs `$(CODESPELL) $(SPELL_FILES)`.
 - [ ] **Step 3:** Test that it finds errors: `make spell SPELL_FILES=src/basics.tex` fails and lists `standardised` and `behaviour`.
 - [ ] **Step 4:** Test the exceptions: `make spell SPELL_FILES=src/math.tex` does not list `multline`, `\metre`, or `tothe` (also not in `\csi{tothe}`, line 1199), but still lists `litre` in normal text (about lines 1457 to 1463).
 - [ ] **Step 5:** `make spell` passes.
