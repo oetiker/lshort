@@ -10,6 +10,8 @@
 - `make tar` builds the source archive again. It stopped with `Cannot stat`
   because two names in `MANIFEST` did not match a file. `CONTRIBUTING.MD` is now
   called `CONTRIBUTING.md` @oetiker
+- the source archive contains the `LICENSE` file, and `make rsync` and
+  `make dist` use the correct names of `README.md` and `CHANGES.md` @oetiker
 - show `filename` instead of `code` as the last argument of `\inputminted` in
   the section on code listings (#108) / iampi31415
 - say that only the special characters need escaping in code snippets, and
