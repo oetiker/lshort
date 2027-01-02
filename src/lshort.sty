@@ -62,8 +62,10 @@
   UprightFont=IranNastaliq-Web,
   Script=Arabic,
 }
-\newfontfamily\arabicfonttt{Iran Nastaliq}
-\newfontfamily\arabicfont{Iran Nastaliq}
+% HarfBuzz, the default of polyglossia, prefers the morx table of this font to
+% its GSUB table, and then the letters are not joined.
+\newfontfamily\arabicfonttt[Renderer=Node]{Iran Nastaliq}
+\newfontfamily\arabicfont[Renderer=Node]{Iran Nastaliq}
 \newfontface\@swash[
   Style=Swash,
 ]{EB Garamond}

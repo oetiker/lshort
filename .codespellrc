@@ -1,4 +1,4 @@
 [codespell]
 builtin = clear,rare,en-GB_to_en-US
-# LaTeX commands, one label, and one correct word that look like errors
-ignore-regex = \bmultline\b|\\(metre|litre)\b|\btothe\b|\\DeclareSIUnit(\[[^]]*\])?\{[^}]*\}|\{specialities\}|\bPhD theses\b
+# LaTeX commands, one label, and correct or German words that look like errors
+ignore-regex = \bmultline\b|\\(metre|litre)\b|\btothe\b|\\DeclareSIUnit(\[[^]]*\])?\{[^}]*\}|\{specialities\}|\bPhD theses\b|\bist\b|\bJanuar\b

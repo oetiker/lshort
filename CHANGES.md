@@ -5,6 +5,17 @@
   @oetiker
 - recommend LuaLaTeX alone in the chapter `LaTeX Basics`, as the LaTeX
   developers do. The examples still work with XeLaTeX @oetiker
+- the chapter `Real World LaTeX` has been edited from its start to the section
+  `The Space Between Words`: clearer sentences, one voice, and corrected facts,
+  for example about `\slash`, `\hyphenation`, accents, and missing characters.
+  The examples on languages and fonts now use LuaLaTeX alone, and the packages
+  that need XeLaTeX are marked as such @oetiker
+- join the Arabic letters in the example on right-to-left languages. They were
+  printed one by one; the font needs the option `Renderer=Node` @oetiker
+- name Hossein Zahedi as the developer of the font Iran Nastaliq @oetiker
+- present `babel` as an alternative to `polyglossia` that is in wide use and
+  actively maintained, not as its outdated predecessor (#59)
+  / Daniel Flipo
 - say that input files must be UTF-8, and show how to convert older files (#56)
   / Daniel Flipo
 - `make tar` builds the source archive again. It stopped with `Cannot stat`
