@@ -100,7 +100,7 @@ suitable place to hyphenate a word.\footnote{Although \LaTeX{} gives
   the option \texttt{draft} in the \csi{documentclass} command, these
   lines will be marked with a thick black line on the right margin.}
 Instruct \LaTeX{} to lower its standards a little by giving
-the \csi{sloppy} command. It prevents such over-long lines by
+the \csi{sloppy} command. It prevents most over-long lines by
 increasing the inter-word spacing---even if the final output is not
 optimal.  In this case a warning (``\wi{underfull hbox}'') is given to
 the user.  In most such cases the result doesn't look very good. The
@@ -119,10 +119,10 @@ The command
 \end{lscommand}
 causes the words listed in the argument to be hyphenated only at the points
 marked by \enquote*{\texttt{-}}.  The argument of the command should only contain
-words built from normal letters, or rather glyphs that are considered to be
-normal letters by \LaTeX{}. The hyphenation hints are stored for the language
-that is active when the hyphenation command occurs. This means that if you
-place a hyphenation command into the preamble of your document, it will
+words built from letters. With \hologo{LuaLaTeX}, accented letters such as
+\enquote*{é} or \enquote*{ä} are fine, too. The hyphenation hints are stored for
+the language that is active when the hyphenation command occurs. This means that
+if you place a hyphenation command into the preamble of your document, it will
 influence the English language hyphenation. If you place the command after the
 \begin{chktexignore}
   \mintinline{latex}|\begin{document}|
@@ -133,16 +133,15 @@ the language activated through \pai{polyglossia}.
 
 The example below allows the word \enquote{locomotion} to be hyphenated, as
 well as \enquote{Locomotion}, and it prevents \enquote{FORTRAN},
-\enquote{Fortran} and \enquote{fortran} from being hyphenated at all.  No
-special characters or symbols are allowed in the argument.
+\enquote{Fortran} and \enquote{fortran} from being hyphenated at all.
 \begin{code}
 \csi{hyphenation}[FORTRAN Lo-co-mo-tion:vm]
 \end{code}
 
 The command \csi{-} inserts a discretionary hyphen into a word. This also
 becomes the only point hyphenation is allowed in this word. This command is
-especially useful for words containing special characters, because \LaTeX{}
-does not automatically hyphenate them.
+especially useful for words that already contain a hyphen, because \LaTeX{}
+does not automatically hyphenate their parts.
 \begin{example}
 I think this is: su\-per\-%
 cal\-i\-frag\-i\-lis\-tic\-%
@@ -204,14 +203,14 @@ are used to mark an interruption in speech or an abrupt change of thought.
 \section{Slash (/)}\index{Slash}
 
 In order to typeset a slash between two words, one can simply type, for example,
-\texttt{read/write}, but this makes \LaTeX{} treat the two words as one.
-Hyphenation is disabled by the slash character (see \autoref{hyph}), so there
+\texttt{read/write}, but \LaTeX{} never breaks a line at this slash, so there
 may be \enquote*{overfull} errors.  To overcome this, use \csi{slash}.
 For example, type
 \begin{code}
   \mintinline{latex}|read\slash write|
 \end{code}
-which allows hyphenation.  Normal
+which allows a line break after the slash. \LaTeX{} can still hyphenate the word
+before the slash (see \autoref{hyph}), but not the word after it.  Normal
 \enquote*{\texttt{/}} characters may be still used for inline fractions.
 The typesetting of units, such as \unit[per-mode = symbol]{\mebi\byte\per\s},
 will be described in \autoref{sec:units}.
@@ -290,11 +289,10 @@ areas where \LaTeX{} has to be configured appropriately:
         mandatory space before each colon character (:).
 \end{enumerate}
 
-The package \pai*{polyglossia} is a replacement for the venerable \pai{babel}
-package. It takes care of the hyphenation patterns and automatically-generated
-text strings in your documents. Polyglossia works only with the \hologo{XeTeX}
-and \hologo{LuaTeX} engines, so if you are using \hologo{pdfTeX} you'll have to
-stick with \pai{babel}.
+The package \pai*{polyglossia} takes care of the hyphenation patterns and
+automatically-generated text strings in your documents. It works only with the
+\hologo{LuaTeX} and \hologo{XeTeX} engines. The alternative is \pai*{babel}. It
+is in wide use, actively maintained, and also works with \hologo{pdfTeX}.
 
 \subsection{Entering Characters}
 
@@ -302,9 +300,10 @@ Early versions of \TeX{} were only intended to support the English language,
 and thus assumed that source files were ASCII encoded; that is, in a format
 that only supports the Latin alphabet plus few symbols common on computers. With
 the popularization of \LaTeX{} outside the English-speaking world, the situation
-has slowly improved. These days \TeX{} engines speak UTF-8 natively, which
-considerably eases the usage of \LaTeX{} when typesetting non-English
-documents. Thus, inputting non-English characters is as easy as:
+has improved. \hologo{LuaTeX} speaks UTF-8 natively, and since 2018 \LaTeX{}
+expects UTF-8 input with every engine. This considerably eases the usage of
+\LaTeX{} when typesetting non-English documents. Thus, inputting non-English
+characters is as easy as:
 \begin{chktexignore}
 \begin{example}[examplewidth=0.4\textwidth]
 Hôtel, naïve, élève, \\
@@ -317,9 +316,9 @@ If your keyboard does not have all the special characters, you can also enter
 \wi{accent}s and \wi{special character}s via dedicated commands.
 The commands for adding accents to characters are listed in \autoref{accents}.
 Keep in mind that while older \TeX{} engines worked by combining accents with existing
-letters manually, nowadays they simply look up the correct glyph in the font.
-This means that accents and characters can no longer be freely combined, and
-output is produced only if the font supports the combination. The example above would
+letters manually, \hologo{LuaLaTeX} looks up the correct glyph in the font. If
+the font has no such glyph, \LaTeX{} adds a combining accent to the letter. How
+good the result looks depends on the font. The example above would
 look like this if entered on an english keyboard:
 \begin{chktexignore}
 \begin{example}[examplewidth=0.4\textwidth]
@@ -350,13 +349,14 @@ Sch\"onbrunner Schlo\ss, \.Z\'o\l\'c
   \index{oe@\oe}\index{aa@\aa}
 \end{table}
 
-The Unicode standard defines over \num{100 000} glyphs for use across many
-languages and specialized disciplines. Currently, no font implements the whole
-set, so if you are working with a lot of non-Latin characters you will, sooner
-or later, find one that is not supported by your currently selected font. In
-such cases, \LaTeX{} will not typeset the requested character, and prints a
-\enquote{Missing character} warning in its log. Because such warnings are easy
-to overlook, we recommend you put
+Version 18 of the Unicode standard defines over \num{170 000} characters for use
+across many languages and specialized disciplines. An OpenType font can hold at
+most \num{65 535} glyphs, so no font implements the whole set, and if you are
+working with a lot of non-Latin characters you will, sooner or later, find one
+that is not supported by your currently selected font. In such cases, \LaTeX{}
+will not typeset the requested character, and prints a
+\enquote{Missing character} warning on the terminal and in its log. Because such
+warnings are easy to overlook, we recommend you put
 \begin{minted}{latex}
 \tracinglostchars=3
 \end{minted}
@@ -373,7 +373,7 @@ and specify the languages in the preamble using
 \end{lscommand}
 where \carg{language} is either the name of the language to use, such as
 \cargv{gaelic} or \cargv{japanese}, or its BCP-47 tag such as \cargv{de-CH} or
-\cargv{ru-luna1918}. When specifying language via its name you may pass
+\cargv{en-GB}. When specifying language via its name you may pass
 additional \carg{options} to decide between its variants, for example
 \cargv{variant=british} or \cargv{script=Arabic}. Note that when loading a
 language, either via tag or with options, all variants are loaded and the
@@ -400,8 +400,8 @@ Today is not \today.
 
 You can also use \ei{lang} environment, which accepts the \carg{language} as its
 first argument. This is especially useful if you prefer to specify the language
-via a BCP-47 tag, since environment names cannot contain the
-\enquote*{\texttt{-}} symbol.
+via a BCP-47 tag, since \pai{polyglossia} does not define environments that are
+named after the tags.
 \begin{example}
 \year=3022 \month=1 \day=19 %!hide
 \begin{lang}{de-DE}
@@ -464,24 +464,19 @@ If you are happy with the default Latin Modern font, you may want to try the
 while looking nearly identical to Latin Modern.\footnote{Both fonts are
   actually based on the Computer Modern font, designed by Donald Knuth for the
   first \TeX{} versions.}
-If you have the CMU font installed in your system (unlikely), or if you are
-using \hologo{LuaLaTeX}, then you can simply write
+The CMU font is part of \TeXLive{}, and \hologo{LuaLaTeX} finds it there, so you
+can simply write
 \begin{minted}{latex}
   \newfontfamily\greekfont{CMU Serif}
 \end{minted}
-If you are using \hologo{XeLaTeX} and don't have the font installed, then you
-need to specify the font by its file name.
-\begin{minted}{latex}
-  \newfontfamily\greekfont[
-    Extension=.otf, UprightFont=*rm, ItalicFont=*ti,
-    BoldFont=*bx, BoldItalicFont=*bi,
-  ]{Cm}
-\end{minted}
+\hologo{XeLaTeX} finds by name only the fonts that are installed in your system.
+For all others, it needs the file names, as described in
+\autoref{ssec:fonts_filename}.
 
 With the appropriate fonts loaded, you can now write:
 \begin{example}[examplewidth=0.8\linewidth, vertical_mode,noextend]
 %!showbegin !hide
-% In the preamble (LuaLaTeX)
+% In the preamble
 \setotherlanguage{greek}
 \newfontfamily\greekfont{CMU Serif}
 \setotherlanguage{russian}
@@ -506,28 +501,11 @@ other fonts are \textsf{sans serif} (used in presentation slides) and
 \texttt{monospace} (used when displaying code). In order to adjust the fonts
 used for a particular language, define the \cargv{\textit{language}fontsf}
 family for sans serif, and \cargv{\textit{language}fonttt} for monospace. For
-example, to define CMU as the font for Greek in all three fonts when using
-\hologo{LuaLaTeX}, you would write
+example, to define CMU as the font for Greek in all three fonts, you would write
 \begin{minted}{latex}
   \newfontfamily\greekfont{CMU Serif}
   \newfontfamily\greekfontsf{CMU Sans Serif}
   \newfontfamily\greekfonttt{CMU Typewriter Text}
-\end{minted}
-\pagebreak[3]
-or in \hologo{XeLaTeX}
-\begin{minted}{latex}
-  \newfontfamily\greekfont[
-    Extension=.otf, UprightFont=*rm, ItalicFont=*ti,
-    BoldFont=*bx, BoldItalicFont=*bi,
-  ]{cmun}
-  \newfontfamily\greekfontsf[
-    Extension=.otf, UprightFont=*ss, ItalicFont=*si,
-    BoldFont=*sx, BoldItalicFont=*so,
-  ]{cmun}
-  \newfontfamily\greekfonttt[
-    Extension=.otf, UprightFont=*btl, ItalicFont=*bto,
-    BoldFont=*tb, BoldItalicFont=*tx,
-  ]{cmun}
 \end{minted}
 
 The commands above redefine the fonts for languages used as \enquote*{other} in
@@ -546,16 +524,12 @@ If you want to learn even more about fonts, have a look at
 \subsection{Right to Left (RTL) languages}
 
 Some languages are written left to right, others are written right to left
-(RTL). In order to support RTL languages, \pai{polyglossia} needs the
-\pai*{bidi} package.\footnote{\pai{bidi}
-  supports only the \hologo{XeTeX} engine. If you use \hologo{LuaTeX},
-  \pai{polyglossia} uses the \pai*{luabidi} package, but keep in mind that it
-  is much more limited than \pai{bidi}.}
-The \pai{bidi} package should be the last package you load; even after
-\pai{hyperref}, which is otherwise usually the last package. (Since
-\pai{polyglossia}
-loads \pai{bidi}, this means that \pai{polyglossia} should be the last package
-loaded.)
+(RTL). In order to support RTL languages, \pai{polyglossia} loads the
+\pai*{luabidi} package for you.\footnote{With \hologo{XeTeX},
+  \pai{polyglossia} loads the \pai*{bidi} package instead.}
+It does so when you activate the first RTL language. Therefore, activate your
+languages after you have loaded all other packages; even after \pai{hyperref},
+which is otherwise usually the last package.
 
 To typeset Arabic, you can use the Iran Nastaliq font~\cite{font:IranNastaliq}
 developed by the SCICT and updated by Mohammad Saleh Souzanchi.
@@ -583,13 +557,12 @@ developed by the SCICT and updated by Mohammad Saleh Souzanchi.
 \end{document}
 \end{example}
 
-The package \pai*{xepersian}\footnote{Works only with
-  \hologo{XeLaTeX}.}\index{Persian} offers support for the Persian language. It
-supplies Persian \LaTeX-commands that allows you to enter commands like
-\csi{section} in Persian, which makes this really attractive to native speakers.
-\pai{xepersian} is the only package that supports kashida\index{kashida} with
-\hologo{XeLaTeX}. A package for Syriac, which uses a similar algorithm, is under
-development.
+The package \pai*{xepersian}\index{Persian} offers support for the Persian
+language. It works only with \hologo{XeLaTeX}. It supplies Persian
+\LaTeX-commands that allows you to enter commands like \csi{section} in Persian,
+which makes this really attractive to native speakers. It also supports
+kashida\index{kashida}. With \hologo{LuaLaTeX}, use the language
+\cargv{persian} of \pai{polyglossia}.
 
 The \pai*{arabxetex} package supports several languages with
 an Arabic script:
@@ -606,9 +579,11 @@ an Arabic script:
   \item uighur\index{Uighur}
 \end{itemize}
 It offers a font mapping that enables \hologo{XeLaTeX} to process input
-using the Arab\TeX{} ASCII transcription.
+using the Arab\TeX{} ASCII transcription. It works only with \hologo{XeLaTeX}.
+With \hologo{LuaLaTeX}, you can use this transcription for Arabic with the
+\pai*{arabluatex} package.
 
-There is no package available for Hebrew\index{Hebrew}, because none is needed.
+Hebrew\index{Hebrew} does not need a package of its own.
 The Hebrew support in \pai{polyglossia} should be sufficient, but you do need a
 suitable font with real Unicode Hebrew. An extension to the default Latin
 Modern font, called
@@ -620,9 +595,10 @@ the SIL Open Font License, is Ezra SIL~\cite{font:ezrasil}.
 \subsection{Chinese, Japanese and Korean (CJK)}%
 \index{Chinese}\index{Japanese}\index{Korean}
 
-The package \pai*{xeCJK}\footnote{Works only with
-  \hologo{XeLaTeX}.} takes care of font selection and
-punctuation for these languages.
+The package \pai*{xeCJK} takes care of font selection and
+punctuation for these languages, but it works only with \hologo{XeLaTeX}. With
+\hologo{LuaLaTeX}, use \pai*{ctex} for Chinese, \pai*{luatexja} for Japanese,
+and \pai*{luatexko} for Korean.
 
 \section{Simple Commands}\label{sec:simple_commands}
 
@@ -668,15 +644,15 @@ If you need a refresher on this technique, refer to \autoref{sec:comments}.
 
 While the \enquote*{Ł} character is available in \LaTeX{} from the \csi{L}
 command, this is not the case for all unicode characters. For example, the
-default font contains a glyph for the commercial minus sign (⁒), used in some
-German speaking countries, but \LaTeX{} does not define a command to enter it.
+default font contains a glyph for the diameter sign (⌀), used in technical
+drawings, but \LaTeX{} does not define a text command to enter it.
 If you want to avoid continuously copy-pasting it into your code, you can set
 up a command to typeset it for you.
 \begin{example}
 \NewDocumentCommand{%
-  \comminus}{}{⁒}
+  \diam}{}{⌀}
 
-Now I can type ⁒ or \comminus.
+Now I can type ⌀ or \diam.
 \end{example}
 
 Yet another use is to define a command for a simple string you may
@@ -749,7 +725,7 @@ The additional space after periods can be disabled with the command
 \end{lscommand}
 which tells \LaTeX{} \emph{not} to insert more space after a period than after
 an ordinary character. This is very common in non-English languages
-(\pai{polyglossia} sets it automatically, based on the main language).
+(\pai{polyglossia} sets it automatically, based on the current language).
 
 \section{Titles, Chapters, and Sections}
 
