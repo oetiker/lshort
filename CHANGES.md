@@ -7,6 +7,8 @@
   developers do. The examples still work with XeLaTeX @oetiker
 - say that input files must be UTF-8, and show how to convert older files (#56)
   / Daniel Flipo
+- `make tar` builds the source archive again. It stopped with `Cannot stat`
+  because of two wrong names in `MANIFEST` @oetiker
 - show `filename` instead of `code` as the last argument of `\inputminted` in
   the section on code listings (#108) / iampi31415
 - say that only the special characters need escaping in code snippets, and
