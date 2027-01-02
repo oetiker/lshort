@@ -100,7 +100,7 @@ place to hyphenate a word.\footnote{The warning (\texttt{Overfull
   the right margin.}
 
 To make \LaTeX{} lower its standards a little, put the \csi{sloppy} command in
-front of the paragraph. It prevents most over-long lines by increasing the space
+front of the paragraph. It prevents most overlong lines by increasing the space
 between words, even if the final output is not optimal. Where the gaps get too
 wide, \LaTeX{} warns you about an \enquote{\wi{underfull hbox}}, and it usually
 has a point: the result does not look very good. The command \csi{fussy} brings
@@ -408,11 +408,11 @@ its first argument. This is especially useful if you prefer BCP-47 tags, because
 \end{lang}
 \end{example}
 
-The environment accepts \carg{options}, too. For example,
-\cargv{script=blackletter} writes \csi{today} with the long s (\enquote*{ſ}) of
-the old German blackletter type. This makes your German look a good deal older
-than it is. The option does not change the font. To set up a blackletter font as
-well, see the documentation of \pai{polyglossia}.
+The environment accepts \carg{options}, too: \cargv{script=blackletter} writes
+\csi{today} with the long s (\enquote*{ſ}) of the old German blackletter type.
+This makes your German look a good deal older than it is. The option does not
+change the font. To set up a blackletter font as well, see the documentation of
+\pai{polyglossia}.
 \begin{example}
 \year=3023 \month=8 \day=17 %!hide
 \begin{german}[
