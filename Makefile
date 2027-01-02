@@ -20,7 +20,7 @@ PDFLATEX_DEBUG_ARGS=--synctex=1 --file-line-error
 MAKEINDEX=makeindex -s src/lshort.ist 
 
 # Files that follow STYLE.md. Add a chapter when its edit is complete.
-SPELL_FILES = STYLE.md CONTRIBUTING.MD src/basics.tex
+SPELL_FILES = STYLE.md CONTRIBUTING.md src/basics.tex
 CODESPELL ?= uvx codespell@2.4.3
 
 export TEXINPUTS::=src:src/examples:$(OUTPUT_DIR):$(TEXINPUTS)
