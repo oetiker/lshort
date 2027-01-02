@@ -56,7 +56,7 @@ The current development builds are also available on [Actions][ci-url] page.
 
 ## Contributing
 
-See our [contributing guide](CONTRIBUTING.MD).
+See our [contributing guide](CONTRIBUTING.md).
 
 ## Copyright
 

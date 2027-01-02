@@ -7,7 +7,7 @@
 
 VERSION = 7.0
 
-OTHER = README CHANGES
+OTHER = README.md CHANGES.md
 
 FILES ::= $(shell find -L src -type f \( -name "*.tex" -o -name "*.bib" -o -name "*.sty" \)  -print) src/title.tex
 
@@ -20,7 +20,7 @@ PDFLATEX_DEBUG_ARGS=--synctex=1 --file-line-error
 MAKEINDEX=makeindex -s src/lshort.ist 
 
 # Files that follow STYLE.md. Add a chapter when its edit is complete.
-SPELL_FILES = STYLE.md CONTRIBUTING.MD src/basics.tex
+SPELL_FILES = STYLE.md CONTRIBUTING.md src/basics.tex
 CODESPELL ?= uvx codespell@2.4.3
 
 export TEXINPUTS::=src:src/examples:$(OUTPUT_DIR):$(TEXINPUTS)
@@ -63,12 +63,12 @@ tar: $(FILES)
 rsync: all tar
 	echo press enter to rsync
 	read x
-	rsync  lshort-$(VERSION).src.tar.gz CHANGES README lshort.pdf lshort-letter.pdf lshort-a5.pdf freddie:public_html/latex/
+	rsync  lshort-$(VERSION).src.tar.gz CHANGES.md README.md lshort.pdf lshort-letter.pdf lshort-a5.pdf freddie:public_html/latex/
 
 dist: rsync
 	-rm lshort-english
 	ln -s . lshort-english
-	zip lshort-$(VERSION).zip lshort-english/lshort-$(VERSION).src.tar.gz lshort-english/CHANGES lshort-english/README lshort-english/lshort.pdf lshort-english/lshort-letter.pdf lshort-english/lshort-a5.pdf
+	zip lshort-$(VERSION).zip lshort-english/lshort-$(VERSION).src.tar.gz lshort-english/CHANGES.md lshort-english/README.md lshort-english/lshort.pdf lshort-english/lshort-letter.pdf lshort-english/lshort-a5.pdf
 	-rm lshort-english
 	echo upload lshort-$(VERSION).zip to https://ctan.org/pkg/lshort-english
 

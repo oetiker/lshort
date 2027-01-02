@@ -65,14 +65,14 @@ Tobias Oetiker chose A.
 - Tobias Oetiker reads every pull request. It is merged only after an explicit yes for
   that pull request.
 
-American spelling was decided earlier, in `CONTRIBUTING.MD`.
+American spelling was decided earlier, in `CONTRIBUTING.md`.
 
 ## Design
 
 ### 1. Style guide
 
-A new file `STYLE.md`, linked from `CONTRIBUTING.MD`. The rules from the "Text"
-section of `CONTRIBUTING.MD` move there, so that each rule exists once. It adds:
+A new file `STYLE.md`, linked from `CONTRIBUTING.md`. The rules from the "Text"
+section of `CONTRIBUTING.md` move there, so that each rule exists once. It adds:
 
 - **Voice:** "we" and "you", with the sample above and a few original sentences
   from the book as models, for example "turns ugly or stunning, depending on
@@ -110,7 +110,7 @@ section of `CONTRIBUTING.MD` move there, so that each rule exists once. It adds:
 
 | No. | Content | Files |
 |---|---|---|
-| 1 | Style guide and CI check | `STYLE.md`, `CONTRIBUTING.MD`, CI, `Makefile` |
+| 1 | Style guide and CI check | `STYLE.md`, `CONTRIBUTING.md`, CI, `Makefile` |
 | 2 | Trial: LaTeX Basics | `basics.tex` |
 | 3-5 | Real world, in three parts at section borders | `realworld.tex` |
 | 6-8 | Mathematics, in three parts | `math.tex` |
