@@ -24,32 +24,30 @@
 \chapter{Real World \LaTeX{}}\label{chap:realworld}
 
 \begin{intro}
-  After reading the previous chapter, you should have some general idea
-  about \LaTeX{}. This chapter
-  will fill in the remaining structure you will need to know in order
-  to produce real world documents.
+  By now, you have a rough idea of how \LaTeX{} works. But real documents are
+  untidier than the examples you have seen so far: they contain long words,
+  foreign languages, and tables that do not fit on the page. This chapter shows
+  you how to cope with them.
 \end{intro}
 
 \section{Line Breaking and Page Breaking}
 
 \subsection{Justified Paragraphs}
 
-Books are often typeset with each line having the same length.
-\LaTeX{} inserts the necessary \wi{line break}s and spaces between words
-by optimising the contents of a whole paragraph. If necessary, it
-also hyphenates words that would not fit comfortably on a line.
-How the paragraphs are typeset depends on the document class.
-Normally the first line of a paragraph is indented, and there is no
-additional space between two paragraphs. Refer to \autoref{parsp}
-for more information.
+In many books, all lines of a paragraph have the same length. To achieve this,
+\LaTeX{} inserts the necessary \wi{line break}s and spaces between words. It
+looks at the whole paragraph to find the best places. If necessary, it also
+hyphenates words that would not fit comfortably on a line. How the paragraphs
+look depends on the document class. Normally the first line of a paragraph is
+indented, and there is no additional space between two paragraphs. See
+\autoref{parsp} for more information.
 
-In special cases it might be necessary to order \LaTeX{} to break a
-line.
+In special cases, you may have to order \LaTeX{} to break a line.
 \begin{lscommand}
   \csi{\bs}[length:o] or \csi{newline}
 \end{lscommand}
-starts a new line without starting a new paragraph. The optional \carg{length}
-argument adds additional space after the line.
+starts a new line without starting a new paragraph. The optional argument
+\carg{length} adds extra space after the line.
 
 \begin{lscommand}
   \csi{\bs*}[length:o]
@@ -67,17 +65,16 @@ starts a new page.
   \csi{pagebreak}[n:o] \\
   \csi{nopagebreak}[n:o]
 \end{lscommand}
-suggest places where a break may (or may not) happen.
-They enable the author to influence their
-actions with the optional argument \emph{n}, which can be set to a number
-between zero and four. By setting \emph{n} to a value below 4, you leave
-\LaTeX{} the option of ignoring your command if the result would look very
-bad. Do not confuse these \enquote{break} commands with the \enquote{new}
-commands. Even when you give a \enquote{break} command, \LaTeX{} still tries to
-even out the right border of the line and the total length of the page. As
-described in the next paragraph, this can lead to unpleasant gaps in your text.
-If you really want to start a \enquote{new line} or a \enquote{new page}, then
-use the corresponding command. Guess their names!
+suggest places where a break may (or may not) happen. With the optional argument
+\emph{n}, a number between zero and four, you say how much you insist. Below 4,
+you leave \LaTeX{} the option of ignoring you if the result would look very bad.
+
+Do not confuse these \enquote{break} commands with the \enquote{new} commands.
+Even when you give a \enquote{break} command, \LaTeX{} still tries to even out
+the right border of the line and the total length of the page. It stretches the
+spaces to get there, and this can leave unpleasant gaps in your text. If you
+really want to start a \enquote{new line} or a \enquote{new page}, use the
+corresponding commands. Guess their names!
 \begin{example}[examplewidth=0.4\linewidth]
   Start a new line here,\\
   and also here but make
@@ -89,70 +86,72 @@ use the corresponding command. Guess their names!
   would be \emph{really} cool.
 \end{example}
 
-\LaTeX{} always tries to produce the best line breaks possible. If it
-cannot find a way to break the lines in a manner that meets its high
-standards, it lets one line stick out on the right of the paragraph.
-\LaTeX{} then complains (\enquote{\wi{overfull hbox}}) while processing the
-input file. This happens most often when \LaTeX{} cannot find a
-suitable place to hyphenate a word.\footnote{Although \LaTeX{} gives
-  you a warning when that happens (\texttt{Overfull \bs{}hbox}) and displays the
-  offending line, such lines are not always easy to find. If you use
-  the option \texttt{draft} in the \csi{documentclass} command, these
-  lines will be marked with a thick black line on the right margin.}
-Instruct \LaTeX{} to lower its standards a little by giving
-the \csi{sloppy} command. It prevents most over-long lines by
-increasing the inter-word spacing---even if the final output is not
-optimal.  In this case a warning (``\wi{underfull hbox}'') is given to
-the user.  In most such cases the result doesn't look very good. The
-command \csi{fussy} brings \LaTeX{} back to its default behaviour.
+\LaTeX{} always tries to produce the best line breaks possible. If no way to
+break the lines meets its high standards, it lets one line stick out on the
+right of the paragraph. Then it complains (\enquote{\wi{overfull hbox}}) while
+it processes the input file. This happens most often when \LaTeX{} cannot find a
+suitable place to hyphenate a word.\footnote{The warning (\texttt{Overfull
+    \bs{}hbox}) displays the offending line, but such lines are not always easy
+  to find in the output. If you use the option \texttt{draft} in the
+  \csi{documentclass} command, \LaTeX{} marks them with a thick black line on
+  the right margin.}
+
+To make \LaTeX{} lower its standards a little, give the \csi{sloppy} command. It
+prevents most over-long lines by increasing the space between words, even if the
+final output is not optimal. Where the gaps get too wide, \LaTeX{} warns you
+about an \enquote{\wi{underfull hbox}}, and it usually has a point: the result
+does not look very good. The command \csi{fussy} brings \LaTeX{} back to its
+default behavior.
 
 \subsection{Hyphenation}\label{hyph}
 
-\LaTeX{} hyphenates words whenever necessary. If the hyphenation
-algorithm does not find the correct hyphenation points,
-remedy the situation by using the following commands to tell \TeX{}
-about the exception.
+\LaTeX{} hyphenates words whenever necessary. It uses an algorithm to find the
+hyphenation points, and now and then the algorithm gets a word wrong. With the
+following commands, you can teach it better.
 
 The command
 \begin{lscommand}
   \csi{hyphenation}[word list: m]
 \end{lscommand}
-causes the words listed in the argument to be hyphenated only at the points
-marked by \enquote*{\texttt{-}}.  The argument of the command should only contain
-words built from letters. With \hologo{LuaLaTeX}, accented letters such as
-\enquote*{é} or \enquote*{ä} are fine, too. The hyphenation hints are stored for
-the language that is active when the hyphenation command occurs. This means that
-if you place a hyphenation command into the preamble of your document, it will
-influence the English language hyphenation. If you place the command after the
+makes \LaTeX{} hyphenate the words in the list only at the points marked by
+\enquote*{\texttt{-}}. The list should only contain words built from letters.
+With \hologo{LuaLaTeX}, accented letters such as \enquote*{é} or \enquote*{ä}
+are fine, too.
+
+\LaTeX{} stores these hints for the language that is active when the command
+occurs. If you put the command into the preamble of your document, the hints
+apply to English. If you put it after
 \begin{chktexignore}
   \mintinline{latex}|\begin{document}|
 \end{chktexignore}
-and you are using a package for national language
-support, like \pai{polyglossia}, then the hyphenation hints will be active in
-the language activated through \pai{polyglossia}.
+and use a package for national language support, like \pai{polyglossia}, the
+hints apply to the language that you have activated with this package.
 
-The example below allows the word \enquote{locomotion} to be hyphenated, as
-well as \enquote{Locomotion}, and it prevents \enquote{FORTRAN},
-\enquote{Fortran} and \enquote{fortran} from being hyphenated at all.
+Uppercase and lowercase make no difference. The example below allows
+\enquote{locomotion} to be hyphenated, as well as \enquote{Locomotion}, and it
+prevents \enquote{FORTRAN}, \enquote{Fortran}, and \enquote{fortran} from being
+hyphenated at all.
 \begin{code}
 \csi{hyphenation}[FORTRAN Lo-co-mo-tion:vm]
 \end{code}
 
-The command \csi{-} inserts a discretionary hyphen into a word. This also
-becomes the only point hyphenation is allowed in this word. This command is
-especially useful for words that already contain a hyphen, because \LaTeX{}
-does not automatically hyphenate their parts.
+The command \csi{-} inserts a discretionary hyphen into a word. This is a hyphen
+that only shows up if \LaTeX{} breaks the line there. \LaTeX{} then no longer
+looks for other hyphenation points in this word. The command is especially
+useful for words that already contain a hyphen: \LaTeX{} can break the line
+after that hyphen, but it does not automatically hyphenate the parts of the
+word.
 \begin{example}
 I think this is: su\-per\-%
 cal\-i\-frag\-i\-lis\-tic\-%
 ex\-pi\-al\-i\-do\-cious
 \end{example}
 
-Several words can be kept together on one line with the command
+To keep several words together on one line, use the command
 \begin{lscommand}
   \csi{mbox}[text: m]
 \end{lscommand}
-\noindent It causes its argument to be kept together under all circumstances.
+\noindent It keeps its argument together, whatever happens.
 
 \begin{example}
 My phone number will
@@ -166,9 +165,8 @@ contain the name of the file.
 
 \section{Ready-Made Strings}
 
-In some of the examples on the previous pages, you have seen
-some very simple \LaTeX{} commands for typesetting special
-text strings:
+On the previous pages, you have already met some very simple \LaTeX{} commands
+that typeset special text strings:
 \begin{center}
   \begin{tabular}{@{}lll@{}}
     \toprule
@@ -184,45 +182,43 @@ text strings:
 
 \section{Dashes and Hyphens}
 
-\LaTeX{} knows four kinds of \wi{dash}es. You access three of them with
-different numbers of consecutive dashes. The fourth sign is actually not a dash
-at all---it is the mathematical minus sign. It is typed automatically when
-inside math mode, as described later in \autoref{chap:math}.
+\LaTeX{} knows four kinds of \wi{dash}es. You get three of them by typing one,
+two, or three hyphens in a row. The fourth one only looks like a dash: it is the
+mathematical minus sign. \LaTeX{} uses it when you type a hyphen in math mode,
+as described later in \autoref{chap:math}.
 \begin{example}
 daughter-in-law, X-rated\\
 pages 13--67\\
 yes---or no?
 \end{example}
 
-The names for these dashes are: `-' \wi{hyphen}\index{-}, `--'
-\wi{en-dash}\index{--} and `---' \wi{em-dash}\index{---}. Hyphens are used when
-writing compound words (and inserted automatically by \LaTeX{} when splitting a
-single word), en-dashes are used for writing a range of numbers, and em-dashes
-are used to mark an interruption in speech or an abrupt change of thought.
+The names for these dashes are: \enquote*{-} \wi{hyphen}\index{-}, \enquote*{--}
+\wi{en-dash}\index{--}, and \enquote*{---} \wi{em-dash}\index{---}. Use hyphens
+in compound words. (\LaTeX{} also inserts them when it splits a word at the end
+of a line.) Use en-dashes for a range of numbers. Em-dashes mark an interruption
+in speech or---look, a hamster!---an abrupt change of thought.
 
 \section{Slash (/)}\index{Slash}
 
-In order to typeset a slash between two words, one can simply type, for example,
-\texttt{read/write}, but \LaTeX{} never breaks a line at this slash, so there
-may be \enquote*{overfull} errors.  To overcome this, use \csi{slash}.
-For example, type
+If you type a slash between two words, for example \texttt{read/write}, \LaTeX{}
+never breaks the line there, and you may get an \enquote*{overfull} warning. To
+allow a break, use the command \csi{slash}. For example, type
 \begin{code}
   \mintinline{latex}|read\slash write|
 \end{code}
-which allows a line break after the slash. \LaTeX{} can still hyphenate the word
-before the slash (see \autoref{hyph}), but not the word after it.  Normal
-\enquote*{\texttt{/}} characters may be still used for inline fractions.
-The typesetting of units, such as \unit[per-mode = symbol]{\mebi\byte\per\s},
-will be described in \autoref{sec:units}.
+and \LaTeX{} can break the line after the slash. It can still hyphenate the word
+before the slash (see \autoref{hyph}), but not the word after it. For inline
+fractions, you can still use the normal \enquote*{\texttt{/}} character. In
+\autoref{sec:units}, we describe how to typeset units, such as
+\unit[per-mode = symbol]{\mebi\byte\per\s}.
 
 \section{Ellipsis (\ldots)}
 
-On a typewriter, a \wi{comma} or a \wi{period} takes the same amount of
-space as any other letter. In book printing, these characters occupy
-only a little space and are set very close to the preceding letter.
-Therefore, entering \enquote*{\wi{ellipsis}} by just typing three
-dots would produce the wrong result. Instead, there is a special
-command for these dots. It is called
+On a typewriter, a \wi{comma} or a \wi{period} takes the same amount of space as
+any other letter. In book printing, these characters occupy only a little space
+and are set very close to the preceding letter. So if you type an
+\enquote*{\wi{ellipsis}} as three dots, they huddle together, and the result
+looks wrong. There is a special command for these dots:
 \begin{lscommand}
   \csi{ldots} (low dots)\index{...@\ldots}
 \end{lscommand}
@@ -238,16 +234,15 @@ Budapest, \ldots
 
 \section{Ligatures}
 
-Some letter combinations are typeset not just by setting the
-different letters one after the other, but by actually using special
-symbols.
+For some letter combinations, \LaTeX{} does not set the letters one after the
+other. It uses a special symbol for the whole combination:
 \begin{code}
 {\large ff fi fl ffi \ldots}\quad
 instead of\quad {\large f\mbox{}f f\mbox{}i f\mbox{}l f\mbox{}f\mbox{}i \ldots}
 \end{code}
-These so-called \wi{ligature}s can be prohibited by inserting an \mintinline{latex}|\mbox{}|
-between the two letters in question. This might be necessary with
-words built from two words.
+These symbols are called \wi{ligature}s. To prevent one, insert an
+\mintinline{latex}|\mbox{}| between the two letters. This might be necessary
+where the two parts of a compound word meet.
 
 \begin{example}
 \Large %!hide
@@ -257,10 +252,10 @@ but shelf\mbox{}ful
 
 \section{Abstract}
 
-In scientific publications, it is customary to start with an abstract which
-gives the reader a quick overview of what to expect. \LaTeX{} provides the
-\ei{abstract} environment for this purpose. Normally \ei{abstract} is used
-in documents typeset with the article document class.
+Scientific publications usually start with an abstract. It gives the reader a
+quick overview of what to expect, and a chance to escape. \LaTeX{} provides the
+\ei{abstract} environment for this purpose. Normally \ei{abstract} is used in
+documents typeset with the article document class.
 
 \begin{example}[standalone, paperheight=3.5cm]
 \begin{document}%!hide
@@ -277,33 +272,30 @@ Abstracts are very important \ldots
 \index{international}
 \secby{Axel Kielhorn}{A.Kielhorn@web.de}
 
-When you write documents in \wi{language}s other than English, there are three
-areas where \LaTeX{} has to be configured appropriately:
+\LaTeX{} grew up with English. When you write documents in other \wi{language}s,
+you have to configure it in three areas:
 
 \begin{enumerate}
-  \item All automatically generated text strings (\enquote{Table of Contents},
-        \enquote{List of Figures}, \ldots) have to be adapted to the new
-        language.
-  \item \LaTeX{} needs to know the hyphenation rules for the current language.
-  \item Language-specific typographic rules. For example, in French there is a
-        mandatory space before each colon character (:).
+  \item \LaTeX{} has to generate its text strings (\enquote{Table of Contents},
+        \enquote{List of Figures}, \ldots) in the new language.
+  \item \LaTeX{} has to know the hyphenation rules for the current language.
+  \item \LaTeX{} has to follow the typographic rules of the language. In French,
+        for example, there is a mandatory space before each colon (:).
 \end{enumerate}
 
-The package \pai*{polyglossia} takes care of the hyphenation patterns and
-automatically-generated text strings in your documents. It works only with the
-\hologo{LuaTeX} and \hologo{XeTeX} engines. The alternative is \pai*{babel}. It
-is in wide use, actively maintained, and also works with \hologo{pdfTeX}.
+The package \pai*{polyglossia} takes care of the hyphenation patterns and the
+generated text strings in your documents. It works only with the \hologo{LuaTeX}
+and \hologo{XeTeX} engines. The alternative is \pai*{babel}. It is in wide use,
+actively maintained, and also works with \hologo{pdfTeX}.
 
 \subsection{Entering Characters}
 
-Early versions of \TeX{} were only intended to support the English language,
-and thus assumed that source files were ASCII encoded; that is, in a format
-that only supports the Latin alphabet plus few symbols common on computers. With
-the popularization of \LaTeX{} outside the English-speaking world, the situation
-has improved. \hologo{LuaTeX} speaks UTF-8 natively, and since 2018 \LaTeX{}
-expects UTF-8 input with every engine. This considerably eases the usage of
-\LaTeX{} when typesetting non-English documents. Thus, inputting non-English
-characters is as easy as:
+Early versions of \TeX{} were only intended for the English language. They
+assumed that source files were encoded in ASCII, a format that only supports the
+Latin alphabet and a few symbols common on computers. Then \LaTeX{} became
+popular outside the English-speaking world, and the situation improved.
+\hologo{LuaTeX} speaks UTF-8 natively, and since 2018 \LaTeX{} expects UTF-8
+input with every engine. So if you need a non-English character, type it:
 \begin{chktexignore}
 \begin{example}[examplewidth=0.4\textwidth]
 Hôtel, naïve, élève, \\
@@ -313,13 +305,12 @@ Schönbrunner Schloß, Żółć
 \end{chktexignore}
 
 If your keyboard does not have all the special characters, you can also enter
-\wi{accent}s and \wi{special character}s via dedicated commands.
-The commands for adding accents to characters are listed in \autoref{accents}.
-Keep in mind that while older \TeX{} engines worked by combining accents with existing
-letters manually, \hologo{LuaLaTeX} looks up the correct glyph in the font. If
-the font has no such glyph, \LaTeX{} adds a combining accent to the letter. How
-good the result looks depends on the font. The example above would
-look like this if entered on an english keyboard:
+\wi{accent}s and \wi{special character}s with commands. They are listed in
+\autoref{accents}. Older \TeX{} engines put the accent and the letter together
+by hand. \hologo{LuaLaTeX} looks up the correct glyph in the font. If the font
+has no such glyph, \LaTeX{} adds a combining accent to the letter. How good the
+result looks depends on the font. On an English keyboard, you can enter the
+example above like this:
 \begin{chktexignore}
 \begin{example}[examplewidth=0.4\textwidth]
 H\^otel, na\"{\i}ve, \'el\`eve, \\
@@ -349,37 +340,36 @@ Sch\"onbrunner Schlo\ss, \.Z\'o\l\'c
   \index{oe@\oe}\index{aa@\aa}
 \end{table}
 
-Version 18 of the Unicode standard defines over \num{170 000} characters for use
-across many languages and specialized disciplines. An OpenType font can hold at
-most \num{65 535} glyphs, so no font implements the whole set, and if you are
-working with a lot of non-Latin characters you will, sooner or later, find one
-that is not supported by your currently selected font. In such cases, \LaTeX{}
-will not typeset the requested character, and prints a
-\enquote{Missing character} warning on the terminal and in its log. Because such
-warnings are easy to overlook, we recommend you put
+Version 18 of the Unicode standard defines over \num{170 000} characters for
+many languages and specialized disciplines. An OpenType font can hold at most
+\num{65 535} glyphs, so no font has them all. If you work with a lot of
+non-Latin characters, you will sooner or later find one that your current font
+does not support. Then \LaTeX{} does not typeset the character, and prints a
+\enquote{Missing character} warning on the terminal and in its log. Such
+warnings are easy to overlook, and then your readers find the gap for you. We
+recommend that you put
 \begin{minted}{latex}
 \tracinglostchars=3
 \end{minted}
-somewhere in the preamble of the document. This command will elevate the
-warnings to error status, so they will be much harder to miss.
+somewhere in the preamble of the document. This command turns the warnings into
+errors, and those are much harder to miss.
 
 \subsection{Polyglossia Usage}
 
-Writing in different languages is easy. Just load the \pai{polyglossia} package
-and specify the languages in the preamble using
+To write in different languages, load the \pai{polyglossia} package and specify
+the languages in the preamble with
 \begin{lscommand}
   \csi{setdefaultlanguage}[options: o, language: m] \\
   \csi{setotherlanguage}[options: o, language: m]
 \end{lscommand}
-where \carg{language} is either the name of the language to use, such as
-\cargv{gaelic} or \cargv{japanese}, or its BCP-47 tag such as \cargv{de-CH} or
-\cargv{en-GB}. When specifying language via its name you may pass
-additional \carg{options} to decide between its variants, for example
-\cargv{variant=british} or \cargv{script=Arabic}. Note that when loading a
-language, either via tag or with options, all variants are loaded and the
-tag\slash{}options specified are just the defaults. For a full list of
-supported languages and variants, see the \pai{polyglossia} package
-documentation.
+where \carg{language} is either the name of the language, such as
+\cargv{gaelic} or \cargv{japanese}, or its BCP-47 tag, a standardized short code
+such as \cargv{de-CH} or \cargv{en-GB}. If you use the name, you can pass
+additional \carg{options} to choose between the variants of the language, for
+example \cargv{variant=british} or \cargv{script=Arabic}. In both cases,
+\pai{polyglossia} loads all variants. The tag or the options only set the
+default. For a full list of supported languages and variants, see the
+documentation of the \pai{polyglossia} package.
 
 To write a paragraph in German, you can use the \ei{german} environment:
 
@@ -398,10 +388,9 @@ Today is not \today.
 \end{german}
 \end{example}
 
-You can also use \ei{lang} environment, which accepts the \carg{language} as its
-first argument. This is especially useful if you prefer to specify the language
-via a BCP-47 tag, since \pai{polyglossia} does not define environments that are
-named after the tags.
+You can also use the \ei{lang} environment, which accepts the \carg{language} as
+its first argument. This is especially useful if you prefer BCP-47 tags, because
+\pai{polyglossia} does not define environments that are named after the tags.
 \begin{example}
 \year=3022 \month=1 \day=19 %!hide
 \begin{lang}{de-DE}
@@ -409,7 +398,8 @@ named after the tags.
 \end{lang}
 \end{example}
 
-You can also pass \carg{options} to the environment.
+You can also pass \carg{options} to the environment, for example to make your
+German look a good deal older than it is.
 \begin{example}
 \year=3023 \month=8 \day=17 %!hide
 \begin{german}[
@@ -419,7 +409,7 @@ You can also pass \carg{options} to the environment.
 \end{german}
 \end{example}
 
-If you just need a word or short phrase in a foreign language, you can use
+If you only need a word or a short phrase in a foreign language, you can use
 either the
 \begin{lscommand}
   \csi{text«\bs carg*{language}»}[options:o, text:m]
@@ -437,35 +427,32 @@ days \textlang{de}{August} was written
 \textgerman[script=blackletter]{Auguſt}.
 \end{example}
 
-For languages that are not very different from English, the results are not
-very impressive. We get correct hyphenation, and some context-aware commands,
-such as \csi{today}, adjust their output. However, the further we stray from
-English, the more useful these commands become.
+For languages that are not very different from English, the results are not very
+impressive. You get correct hyphenation, and some commands, such as \csi{today},
+adjust their output. The further a language is from English, the more useful
+these commands become.
 
-Sometimes the font used in the main document does not contain glyphs required
-by the second language. The default Latin Modern font, for example, does
-not contain Cyrillic letters. The solution is to define a custom font that will
-be used for that language.
+Sometimes the font of your document does not contain the glyphs that the second
+language needs. The default Latin Modern font, for example, does not contain
+Cyrillic letters. The solution is to define a separate font for that language.
 
 To set the fonts, use the preamble command
 \begin{lscommand}
   \csi{newfontfamily}[familyname:M, options:o, font:m]
 \end{lscommand}
-from the \pai{fontspec} package,\footnote{\pai{fontspec} is loaded automatically
-  by \pai{polyglossia}, so you don't need to add it to the preamble of your
-  document.} which is described in much more detail in
-\autoref{sec:fontspec}.
-When changing the text language, \pai{polyglossia} checks whether a font family
-named \cargv{\textit{language}font} exists, and switches to that if it's
-available.
+from the \pai{fontspec} package.\footnote{\pai{polyglossia} loads
+  \pai{fontspec} automatically, so you do not need to add it to the preamble of
+  your document.} We describe it in much more detail in \autoref{sec:fontspec}.
+When the text language changes, \pai{polyglossia} checks whether a font family
+named \cargv{\textit{language}font} exists. If it does, \pai{polyglossia}
+switches to it.
 
-If you are happy with the default Latin Modern font, you may want to try the
-\enquote{CMU} font, which contains some additional Cyrillic or Greek glyphs
-while looking nearly identical to Latin Modern.\footnote{Both fonts are
-  actually based on the Computer Modern font, designed by Donald Knuth for the
-  first \TeX{} versions.}
+If you are happy with the default Latin Modern font, try the \enquote{CMU} font.
+It looks nearly identical, but contains some additional Cyrillic and Greek
+glyphs.\footnote{This is no accident. Both fonts are based on the Computer
+  Modern font, designed by Donald Knuth for the first \TeX{} versions.}
 The CMU font is part of \TeXLive{}, and \hologo{LuaLaTeX} finds it there, so you
-can simply write
+can write
 \begin{minted}{latex}
   \newfontfamily\greekfont{CMU Serif}
 \end{minted}
@@ -496,22 +483,22 @@ philosophy.
 \end{example}
 
 \LaTeX{} actually uses three different fonts for typesetting documents. The
-above commands only set the default serif font used for the body text. The
-other fonts are \textsf{sans serif} (used in presentation slides) and
-\texttt{monospace} (used when displaying code). In order to adjust the fonts
-used for a particular language, define the \cargv{\textit{language}fontsf}
-family for sans serif, and \cargv{\textit{language}fonttt} for monospace. For
-example, to define CMU as the font for Greek in all three fonts, you would write
+commands above only set the default serif font for the body text. The other two
+are \textsf{sans serif} (used in presentation slides) and \texttt{monospace}
+(used for code). To change them for a particular language, define the
+\cargv{\textit{language}fontsf} family for sans serif, and
+\cargv{\textit{language}fonttt} for monospace. For example, to use CMU for Greek
+in all three fonts, write
 \begin{minted}{latex}
   \newfontfamily\greekfont{CMU Serif}
   \newfontfamily\greekfontsf{CMU Sans Serif}
   \newfontfamily\greekfonttt{CMU Typewriter Text}
 \end{minted}
 
-The commands above redefine the fonts for languages used as \enquote*{other} in
-polyglossia. If you want to influence the font of the main document language,
-use \csi{setmainfont}, \csi{setsansfont} and \csi{setmonofont}. These work the
-same way, but without the \carg{familyname} argument.
+The commands above set the fonts for languages that you load as \enquote*{other}
+languages in \pai{polyglossia}. For the main language of the document, use
+\csi{setmainfont}, \csi{setsansfont}, and \csi{setmonofont}. They work the same
+way, but without the \carg{familyname} argument.
 \begin{minted}{latex}
   \setmainfont{CMU Serif}
   \setsansfont{CMU Sans Serif}
@@ -521,17 +508,17 @@ same way, but without the \carg{familyname} argument.
 If you want to learn even more about fonts, have a look at
 \autoref{sec:fontspec}.
 
-\subsection{Right to Left (RTL) languages}
+\subsection{Right-to-Left (RTL) Languages}
 
-Some languages are written left to right, others are written right to left
-(RTL). In order to support RTL languages, \pai{polyglossia} loads the
-\pai*{luabidi} package for you.\footnote{With \hologo{XeTeX},
-  \pai{polyglossia} loads the \pai*{bidi} package instead.}
-It does so when you activate the first RTL language. Therefore, activate your
-languages after you have loaded all other packages; even after \pai{hyperref},
-which is otherwise usually the last package.
+Some languages are written from left to right, others from right to left (RTL).
+To support RTL languages, \pai{polyglossia} loads the \pai*{luabidi} package for
+you.\footnote{With \hologo{XeTeX}, \pai{polyglossia} loads the \pai*{bidi}
+  package instead.} It does so when you activate the first RTL language with
+\csi{setdefaultlanguage} or \csi{setotherlanguage}. So load all your packages
+first, even \pai{hyperref}, which otherwise insists on being the last. Only then
+activate your languages.
 
-To typeset Arabic, you can use the Iran Nastaliq font~\cite{font:IranNastaliq}
+To typeset Arabic, you can use the Iran Nastaliq font~\cite{font:IranNastaliq},
 developed by the SCICT and updated by Mohammad Saleh Souzanchi.
 \begin{example}[standalone, template=empty, paperwidth=0.35\linewidth, paperheight=4cm]
 \documentclass{article}
@@ -557,15 +544,14 @@ developed by the SCICT and updated by Mohammad Saleh Souzanchi.
 \end{document}
 \end{example}
 
-The package \pai*{xepersian}\index{Persian} offers support for the Persian
-language. It works only with \hologo{XeLaTeX}. It supplies Persian
-\LaTeX-commands that allows you to enter commands like \csi{section} in Persian,
-which makes this really attractive to native speakers. It also supports
-kashida\index{kashida}. With \hologo{LuaLaTeX}, use the language
-\cargv{persian} of \pai{polyglossia}.
+For Persian\index{Persian}, there is the package \pai*{xepersian}. It lets you
+enter commands like \csi{section} in Persian, which makes it really attractive
+to native speakers. It also supports kashida\index{kashida}, the long strokes
+that stretch a word to fill the line. \pai{xepersian} works only with
+\hologo{XeLaTeX}. With \hologo{LuaLaTeX}, use the language \cargv{persian} of
+\pai{polyglossia}.
 
-The \pai*{arabxetex} package supports several languages with
-an Arabic script:
+The \pai*{arabxetex} package supports several languages with an Arabic script:
 \begin{itemize}
   \item arab (Arabic)\index{Arabic}
   \item persian\index{Persian}
@@ -578,21 +564,21 @@ an Arabic script:
   \item malay (jawi)\index{Malay}\index{Jawi}
   \item uighur\index{Uighur}
 \end{itemize}
-It offers a font mapping that enables \hologo{XeLaTeX} to process input
-using the Arab\TeX{} ASCII transcription. It works only with \hologo{XeLaTeX}.
-With \hologo{LuaLaTeX}, you can use this transcription for Arabic with the
-\pai*{arabluatex} package.
+It offers a font mapping, so that you can type your text in the Arab\TeX{}
+transcription, which needs only ASCII characters. It works only with
+\hologo{XeLaTeX}. With \hologo{LuaLaTeX}, you can use this transcription for
+Arabic with the \pai*{arabluatex} package.
 
-Hebrew\index{Hebrew} does not need a package of its own.
-The Hebrew support in \pai{polyglossia} should be sufficient, but you do need a
-suitable font with real Unicode Hebrew. An extension to the default Latin
-Modern font, called
-\citetitle{font:NewComputerModern}~\cite{font:NewComputerModern}, adds, among
-other things, a full Hebrew character set. It's distributed with \TeXLive, so
-there is a good chance you already have it. Another Hebrew font, available under
-the SIL Open Font License, is Ezra SIL~\cite{font:ezrasil}.
+Hebrew\index{Hebrew} does not need a package of its own. The Hebrew support in
+\pai{polyglossia} should be sufficient, but you do need a suitable font with
+real Unicode Hebrew. One such font is
+\citetitle{font:NewComputerModern}~\cite{font:NewComputerModern}, an extension
+of the default Latin Modern font. Among other things, it adds a full Hebrew
+character set. It is distributed with \TeXLive, so there is a good chance that
+you already have it. Another Hebrew font is Ezra SIL~\cite{font:ezrasil},
+available under the SIL Open Font License.
 
-\subsection{Chinese, Japanese and Korean (CJK)}%
+\subsection{Chinese, Japanese, and Korean (CJK)}%
 \index{Chinese}\index{Japanese}\index{Korean}
 
 The package \pai*{xeCJK} takes care of font selection and
@@ -602,33 +588,29 @@ and \pai*{luatexko} for Korean.
 
 \section{Simple Commands}\label{sec:simple_commands}
 
-You may find yourself retyping the same name\slash{}logo\slash{}complicated text
-in multiple places of your documents. This is tedious and bears the risk of
-introducing typos. Brand logos also often have special casing rules, such as
-all uppercase or starting with a lowercase letter even at the beginning of the
-sentence.
+You may find yourself typing the same name, logo, or complicated text again and
+again. This is tedious, and sooner or later you will mistype it. Brand logos
+also often have special rules: some are all uppercase, others start with a
+lowercase letter even at the beginning of a sentence.
 
-We have already seen a solution for this problem---commands. For example, to
-refer to \LaTeX{}, which uses a rather complicated logo within text, you don't
-need to insert pictures or manually space letters---just use the \csi{LaTeX}
-command. In \LaTeX{}, you can define your own commands to replace
-complicated sequences producing given text.
+You have already seen the solution for this problem: commands. Take the \LaTeX{}
+logo, which is rather complicated. To use it in your text, you do not need to
+insert a picture or space the letters by hand. You type \csi{LaTeX}. In
+the same way, you can define your own commands for other complicated texts.
 
-For example, let's imagine that you are writing an article about Polish
-notation. In doing so, you may have to refer to the inventor of the
-notation, Jan Łukasiewicz. His last name may not be easy to remember or
-type for someone who does not speak Polish. It also starts with letter
-\enquote*{Ł}, which may not be easily accessible on your keyboard, so
-you will have to use \csi{L}, making the code less readable.
+For example, imagine that you are writing an article about Polish notation. You
+may have to mention its inventor, Jan Łukasiewicz. His last name may not be easy
+to remember or to type if you do not speak Polish. It also starts with the
+letter \enquote*{Ł}, which may be hard to find on your keyboard. Then you have
+to use \csi{L}, and this makes the code less readable.
 
-\LaTeX{} enables you to define your own commands using the
+You can define your own commands using the
 \begin{lscommand}
   \csi{NewDocumentCommand}[name:M, {{}}:c, definition:m]
 \end{lscommand}
 command. The \carg{name} is the name of the command that you will use in the
-code, while the \carg{definition} is the output it will produce. The second
-argument is left empty for now, but will be explored in
-\autoref{sec:new_commands}.
+code, while the \carg{definition} is the output it will produce. We leave the
+second argument empty for now, and explain it in \autoref{sec:new_commands}.
 \begin{example}
 \NewDocumentCommand{\lukas}{}{%
   Łukasiewicz%
@@ -639,15 +621,14 @@ Polish notation (also known as
 inventor, Jan \lukas) is a
 mathematical notation \ldots{}
 \end{example}
-In the example above, we have used \ai{\%} comments to avoid introducing spaces.
-If you need a refresher on this technique, refer to \autoref{sec:comments}.
+In the example above, we use \ai{\%} comments to avoid unwanted spaces. If you
+need a refresher on this technique, see \autoref{sec:comments}.
 
-While the \enquote*{Ł} character is available in \LaTeX{} from the \csi{L}
-command, this is not the case for all unicode characters. For example, the
-default font contains a glyph for the diameter sign (⌀), used in technical
-drawings, but \LaTeX{} does not define a text command to enter it.
-If you want to avoid continuously copy-pasting it into your code, you can set
-up a command to typeset it for you.
+For the letter \enquote*{Ł}, \LaTeX{} has the \csi{L} command, but not every
+Unicode character has one. For example, the default font contains a glyph for
+the diameter sign (⌀), used in technical drawings, but \LaTeX{} does not define
+a text command to enter it. If you do not want to copy and paste it
+into your code forever, define a command for it.
 \begin{example}
 \NewDocumentCommand{%
   \diam}{}{⌀}
@@ -655,12 +636,11 @@ up a command to typeset it for you.
 Now I can type ⌀ or \diam.
 \end{example}
 
-Yet another use is to define a command for a simple string you may
-want to change later. For example, let's imagine you are writing a novel, but
-are not so sure about your protagonist's name. You can define a command for it,
-and in the event you change your mind, you need only modify it
-in one place instead of hunting down every single instance
-throughout the book.
+You can also define a command for a simple string that you may want to change
+later. Imagine that you are writing a novel, but you are not so sure about the
+name of your hero. Define a command for the name. If you change your mind, you
+only need to modify it in one place, and do not have to hunt your hero through
+the whole book.
 \begin{example}
 \NewDocumentCommand{%
   \hero}{}{Launcelot}
@@ -670,14 +650,13 @@ He  had a bad feeling about
 this place from the start.
 \end{example}
 
-The \csi{NewDocumentCommand} checks if a command with the given name is already
-defined, and raises an error if it is. This means you can freely use it
-to define your own commands without worrying about breaking internal
-commands used by \LaTeX{} or its packages. But sometimes, redefining existing
-commands is actually what you want. For example, many packages allow
-customisation in this way. In this, case you should use
-\csi{RenewDocumentCommand}. It works the same way as the former command, but
-raises an error if a command with the given name is \emph{not} already defined.
+The \csi{NewDocumentCommand} command is fussy: if a command with the given name
+already exists, it raises an error. So you can define your own commands without
+worrying about breaking internal commands of \LaTeX{} or its packages. But
+sometimes you actually want to redefine an existing command. For example, many
+packages allow you to customize them in this way. In this case, use
+\csi{RenewDocumentCommand}. It is just as fussy, only the other way round: it
+complains if the command does \emph{not} exist yet.
 \begin{example}
 \RenewDocumentCommand{%
   \ldots}{}{...}
@@ -686,30 +665,30 @@ I like my ellipsis looking
 uglier \ldots
 \end{example}
 
-These commands can be used with nearly all features of \LaTeX{}. Although
-we have only dealt with text here, the same commands may be used to insert
-pictures or mathematical expressions. They are especially useful in the latter
-case, since mathematical symbols are often repurposed to mean different things,
-and consistency of their usage is very important.
+You can use these commands with nearly all features of \LaTeX{}. We have only
+dealt with text here, but your commands can also insert pictures or mathematical
+expressions. They are especially useful in mathematics, where the same symbol
+often means different things, and where it is very important to use the symbols
+consistently.
 
-Note that these commands are actually much more powerful than described here.
-Their full capabilities are discussed in \autoref{sec:new_commands}.
+These commands are actually much more powerful than described here. We discuss
+their full capabilities in \autoref{sec:new_commands}.
 
 \section{The Space Between Words}
 
-To produce a straight right-margin in its output, \LaTeX{} inserts varying
-amounts of space between words. It inserts slightly more space at
-the end of a sentence, as this makes the text more readable.  \LaTeX{}
-assumes that sentences end with periods, question marks or exclamation
-marks. If a period follows an uppercase letter, this is not taken as the end
-of a sentence, since periods after uppercase letters normally occur in
-abbreviations.
+To produce a straight right margin, \LaTeX{} inserts varying amounts of space
+between words. It inserts slightly more space at the end of a sentence, as this
+makes the text more readable. \LaTeX{} assumes that sentences end with periods,
+question marks, or exclamation marks. If a period follows an uppercase letter,
+\LaTeX{} does not take it as the end of a sentence, since such periods normally
+occur in abbreviations.
 
-Any exception from these assumptions has to be specified by the author. A
-backslash in front of a space generates a space that will not be enlarged. A
-tilde~\enquote*{\ai{\~}} character generates a non-breaking space (prohibits a
-line break). The command \csi{@} in front of a period specifies that this
-period terminates a sentence even when it follows an uppercase letter.
+\LaTeX{} does not understand a word of what you write, so it sometimes guesses
+wrong. Then you have to help. A backslash in front of a space generates a space
+that will not be enlarged. A tilde~\enquote*{\ai{\~}} generates a non-breaking
+space: \LaTeX{} never breaks the line there. The command \csi{@} in front of a
+period says that this period ends a sentence, even when it follows an uppercase
+letter.
 \csih{@}\index{tilde@tilde (\verb.~.)}% chktex 18
 \index{., space after}
 
@@ -719,13 +698,13 @@ cf.~Fig.~5\\
 I like BASIC\@. What about you?
 \end{example}
 
-The additional space after periods can be disabled with the command
+To turn off the additional space after periods, use the command
 \begin{lscommand}
   \csi{frenchspacing}
 \end{lscommand}
 which tells \LaTeX{} \emph{not} to insert more space after a period than after
-an ordinary character. This is very common in non-English languages
-(\pai{polyglossia} sets it automatically, based on the current language).
+an ordinary character. This is very common in non-English languages.
+\pai{polyglossia} sets it automatically, based on the current language.
 
 \section{Titles, Chapters, and Sections}
 
