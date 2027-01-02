@@ -96,8 +96,10 @@ Languages:
 26. 549-558: `bidi`, `luabidi`, and "load it last" with LuaTeX.
     Source: manuals of `polyglossia`, `bidi`, and `luabidi`.
 27. 586-592: `xepersian`: engine, kashida as "the only package", and Syriac
-    "under development". Source: its manual; CTAN.
-28. 594-609: `arabxetex`: list of languages, engine, state of maintenance.
+    "under development"; Persian names for commands (586-589).
+    Source: its manual; CTAN.
+28. 594-609: `arabxetex`: list of languages, engine, state of maintenance, and
+    a font mapping for ArabTeX input (608-609).
     Source: its manual.
 29. 611-618: Hebrew in `polyglossia`, New Computer Modern in TeX Live, license
     of Ezra SIL. Source: `polyglossia` manual; CTAN; SIL.
@@ -115,6 +117,24 @@ Commands and spaces:
     the effect of `\@`. Source: `source2e`; test.
 34. 750-752: when `polyglossia` sets `\frenchspacing`. Source: its manual.
 
+More facts, found by the alignment check:
+
+35. 134-140: one entry in `\hyphenation` covers all cases (`FORTRAN`,
+    `Fortran`, `fortran`). Source: test.
+36. 181: LaTeX2e is "the current incarnation". Source: latex-project.org.
+37. 188-202: three dashes from `-`, `--`, `---`, and the minus sign in math.
+    Source: latex2e.
+38. 338-345: each accent command in the table gives the right glyph with
+    LuaLaTeX. Source: the PDF from CI.
+39. 462-464: CMU has the Greek and Cyrillic letters that Latin Modern lacks.
+    Source: test, also with polytonic Greek (line 496).
+40. 560-561: Iran Nastaliq, made by the SCICT, updated by Mohammad Saleh
+    Souzanchi. Source: the repository in `lshort.bib`, line 336.
+41. 613-616: New Computer Modern extends Latin Modern and has a full Hebrew
+    set. Source: its manual.
+42. 671-672: the commercial minus is "used in some German speaking countries".
+    Source: Unicode chart U+2052.
+
 ### Dated content
 
 - 301-307 "has slowly improved", "These days"; 319-322 "nowadays".
@@ -122,7 +142,7 @@ Commands and spaces:
 
 ### XeTeX and LuaTeX as equals
 
-- 472-479 and 517-531: code only for XeLaTeX. The first block also has the
+- 472-479 and 516-531: code only for XeLaTeX. The first block also has the
   font prefix `Cm`, the second `cmun`.
 - 468, 484, 510: "if you are using LuaLaTeX" is no longer a special case.
 - 549-558: `bidi` in the text, LuaTeX only in a footnote. Turn it round.
@@ -202,15 +222,18 @@ part1() { sed '/^\\section{Titles, Chapters/,$d' "$F"; }
 **Files:** `src/realworld.tex`, `src/lshort.bib` if a source is added
 
 **Produces:** `$S/facts.md` with line, old, new, and source for each of the
-facts above, also for those that were right.
+facts above, also for those that were right. It also lists each removed passage
+with the reason, and each fact that could not be confirmed, as an open question.
+Task 3 adds to the list.
 
 - [ ] **Step 1:** Check each fact in the list. Put test documents into `$S`. The
   local TeX Live is from 2023, CI uses a current one: a local test alone does
   not prove what LaTeX does today. Confirm with the current documentation.
 - [ ] **Step 2:** Correct what is wrong. Apply the decided points on
   `polyglossia`, babel, and LuaTeX, and the Decisions below.
-- [ ] **Step 3:** `part1 | grep -nE 'XeTeX|XeLaTeX|xelatex|venerable'` shows
-  only places where a package needs XeLaTeX.
+- [ ] **Step 3:** `part1 | grep -nE 'XeTeX|XeLaTeX|xelatex|venerable|replacement'`
+  shows only engine requirements of packages, and the one sentence of
+  decision 2; no `venerable`, no `replacement`.
 - [ ] **Step 4:** Commit: "Real World 1: correct facts and update dated
   content". The message lists the changed statements.
 
@@ -222,7 +245,8 @@ facts above, also for those that were right.
   lists "Broken or unclear" and "Dry passages".
 - [ ] **Step 2:** This shows only the examples and line 643:
   `part1 | grep -nwiE "I|my|me|he|his|him|she|her"`
-  (and hits for the commands `\i` and `{\i}`). This shows nothing:
+  (and hits for the commands `\i` and `{\i}`, in the table row 345 and the index
+  entry in line 348). This shows nothing:
   `part1 | grep -niE "recently|nowadays|these days"`
 - [ ] **Step 3:** Compare each rewritten statement with `$S/facts.md` and the
   old text. No technical statement changed by accident.
@@ -283,6 +307,7 @@ facts above, also for those that were right.
   git push -u origin edit-realworld-1
   gh pr create --title "Edit the chapter Real World LaTeX, part 1 of 3" \
     --body-file "$S/pr.md"
+  until gh pr checks 2>/dev/null | grep -q .; do sleep 10; done
   gh pr checks --watch
   ```
 
@@ -292,17 +317,20 @@ facts above, also for those that were right.
   R=$(gh run list --branch edit-realworld-1 --workflow CI --limit 1 \
     --json databaseId --jq '.[0].databaseId')
   gh run download 53273905228 -n result -D "$S/base"
-  gh run download "$R" -n result -D "$S/new"
-  for d in base new; do
+  gh run download "$R" -n result -D "$S/new-$R"
+  for d in base "new-$R"; do
     grep -rhE '^Overfull' --include='*.log' "$S/$d" |
       sed -E 's/ (at lines?|detected at|in paragraph|in alignment).*//' |
       sort > "$S/$d.over"
   done
-  diff "$S/base.over" "$S/new.over"
-  grep -rE '(Reference|Citation) .* undefined' --include='*.log' "$S/new"
+  diff "$S/base.over" "$S/new-$R.over"
+  grep -rE '(Reference|Citation) .* undefined' --include='*.log' "$S/new-$R"
+  grep -rE 'There were undefined' --include='*.log' "$S/new-$R"
   ```
 
-  No additional overfull box, and no undefined reference or citation.
+  No additional overfull box, and nothing from the two `grep` commands: no
+  undefined reference or citation. TeX breaks log lines at 79 characters, so the
+  first `grep` alone can miss one.
 - [ ] **Step 3:** Look at each page of part 1 in the new `lshort.pdf`, above all
   the Greek, Russian, and Arabic examples.
 - [ ] **Step 4:** Give the pull request to Tobias Oetiker. Comments about tone
@@ -316,9 +344,9 @@ facts above, also for those that were right.
    with LuaLaTeX in one sentence each (candidates: babel for RTL, `luatexja`
    for CJK) if the documentation confirms it. No examples, because that would be
    a new topic.
-2. **Font code for XeLaTeX** (472-479, 517-531). Remove both blocks. One
+2. **Font code for XeLaTeX** (472-479, 516-531). Remove both blocks. One
    sentence says that XeLaTeX needs the file names, with a reference to
-   `sec:fontspec`.
+   `ssec:fonts_filename`.
 3. **Indentation of the whole file in part 1.** The change is about 30 lines,
    all in parts 2 and 3. Do it now, as in #115, so that the later parts start
    clean. CI only reports indentation, it never fails.
