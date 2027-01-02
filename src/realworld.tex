@@ -839,25 +839,25 @@ dividing your publication. The commands alter chapter headings and page
 numbering to work as you would expect in a book:
 \begin{description}
   \item[\csi{frontmatter}] should be the very first command after the start of
-    the document body
-    \begin{chktexignore}
+        the document body
+        \begin{chktexignore}
   (\mintinline{latex}|\begin{document}|).
 \end{chktexignore}
-    It will switch page
-    numbering to Roman numerals and sections will be non-enumerated as if you were
-    using the starred sectioning commands (for example
-    \mintinline{latex}|\chapter*{Preface}|) but the sections will still show up in
-    the table of contents.
+        It will switch page
+        numbering to Roman numerals and sections will be non-enumerated as if you were
+        using the starred sectioning commands (for example
+        \mintinline{latex}|\chapter*{Preface}|) but the sections will still show up in
+        the table of contents.
   \item[\csi{mainmatter}] comes right before the first chapter of
-    the book. It turns on Arabic page numbering and restarts the page
-    counter.
+        the book. It turns on Arabic page numbering and restarts the page
+        counter.
   \item[\csi{appendix}] marks the start of additional material in your book.
-    After this command chapters will be numbered with letters. Unlike others
-    this method can also be used inside articles. In this case, it changes the
-    numbering of sections.
+        After this command chapters will be numbered with letters. Unlike others
+        this method can also be used inside articles. In this case, it changes the
+        numbering of sections.
   \item[\csi{backmatter}] should be inserted before the very last items
-    in your book, such as the bibliography and the index. In the standard
-    document classes, this has no visual effect.
+        in your book, such as the bibliography and the index. In the standard
+        document classes, this has no visual effect.
 \end{description}
 
 \section{Cross References}\label{sec:crossref}
@@ -1316,17 +1316,17 @@ numbers by using the \cargv{numbers} key. Its possible values are \cargv{none},
 The appearance of numbers may be further customised with the following keys:
 \begin{description}
   \item[\cargv{firstnumber}] allows you to specify the first number. Besides
-    numbers, this key can also contain two special values: \cargv{last} and
-    \cargv{auto} (the default). \cargv{last} continues numbering from the last
-    listing, while \cargv{auto} continues it from the last listing with the
-    same \cargv{name} argument, or starts over if no \cargv{name} is present.
+        numbers, this key can also contain two special values: \cargv{last} and
+        \cargv{auto} (the default). \cargv{last} continues numbering from the last
+        listing, while \cargv{auto} continues it from the last listing with the
+        same \cargv{name} argument, or starts over if no \cargv{name} is present.
   \item[\cargv{stepnumber}] prints only every \(n\)-th number. For
-    example, if you pass \cargv{stepnumber=7}, then only line numbers \(1, 8,
-    15, 22, \ldots\) will be printed.
+        example, if you pass \cargv{stepnumber=7}, then only line numbers \(1, 8,
+        15, 22, \ldots\) will be printed.
   \item[\cargv{numberblanklines}] controls whether or not line numbers are
-    printed on empty lines. Either \cargv{true} or \cargv{false}.
+        printed on empty lines. Either \cargv{true} or \cargv{false}.
   \item[\cargv{numberstyle}] allows you to customise the font for printing
-    numbers. It accepts switch commands, as described in \autoref{sec:fontsize}.
+        numbers. It accepts switch commands, as described in \autoref{sec:fontsize}.
 \end{description}
 \begin{example}[examplewidth=0.61\linewidth]
 \lstinputlisting[
@@ -1821,16 +1821,16 @@ use package \pai{multirow}. Its main command is a little more complicated
 The arguments are
 \begin{description}
   \item[\carg{vpos}] is the vertical position of the text within the cell.
-    Can be either \cargv{c} for centre (the default), \cargv{t} for top or
-    \cargv{b} for bottom.
+        Can be either \cargv{c} for centre (the default), \cargv{t} for top or
+        \cargv{b} for bottom.
   \item[\carg{nrows}] is the number of rows for the new cell to span.
   \item[\carg{width}] is the width of the cell. Apart from a regular length,
-    you can also pass two special arguments here: \cargv{*} for the natural
-    length of the text and \cargv{=} for the same width as the column (this
-    only makes sense if the column width was specified, for example via
-    \cargv{p\{3cm\}}).
+        you can also pass two special arguments here: \cargv{*} for the natural
+        length of the text and \cargv{=} for the same width as the column (this
+        only makes sense if the column width was specified, for example via
+        \cargv{p\{3cm\}}).
   \item[\carg{vmove}] allows adjusting the position of the text if it sits too
-    low or too high.
+        low or too high.
   \item[\carg{text}] is the text to be put in the cell.
 \end{description}
 Unlike with \csi{multicolumn} you still have to write all the cells in remaining
